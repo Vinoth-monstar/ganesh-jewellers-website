@@ -138,7 +138,7 @@ function EnquiryInbox() {
                       ? 'Delivery needs confirmation'
                       : 'Mail provider is not configured'}
               </p>
-              <p className="mt-5 text-[10px] text-deep/65">
+              <p className="mt-5 text-xs text-deep/65">
                 Enquiry reference: {row.id}
               </p>
             </article>

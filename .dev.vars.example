@@ -1,2 +1,17 @@
-BETTER_AUTH_SECRET=change-me-to-a-long-random-string
+# Copy to .dev.vars for local development. Never commit real secret values.
+BETTER_AUTH_SECRET=replace-with-a-random-secret-of-at-least-32-characters
+BETTER_AUTH_URL=http://localhost:3000
+
+# GoldAPI: server-only. Production secrets must also be configured on the Worker.
 GOLDAPI_API_KEY=
+
+# Enquiry mail: an API key, a verified sender and a copy address are required.
+RESEND_API_KEY=
+ENQUIRY_FROM_EMAIL=
+ENQUIRY_TO_EMAIL=contact@ganeshjewellers.com
+ENQUIRY_CC_EMAIL=
+
+# Optional bot protection; configure both values together.
+PUBLIC_HCAPTCHA_SITE_KEY=
+HCAPTCHA_SECRET=
+CAPTCHA_HOSTNAME=

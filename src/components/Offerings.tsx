@@ -36,7 +36,7 @@ export function Offerings() {
             <article key={offer.title} className="offering-card">
               <div className="flex items-start justify-between gap-4">
                 <JewelleryIcon name={offer.icon} />
-                <span className="text-[10px] tracking-widest text-maroon/65">
+                <span className="text-xs tracking-widest text-maroon/65">
                   0{i + 1}
                 </span>
               </div>

@@ -9,8 +9,9 @@ function LaunchNotes() {
       </h1>
       <p className="body-copy mt-5">
         The photo-free December launch uses the approved logos, founder story,
-        six-step timeline, four family cards and Golden 9 announcement. Family
-        photo hotspots are retained in the project and switched off.
+        six-step timeline, four family cards and Golden 9 announcement. The
+        store opens on Sunday 13 December 2026. Family photo hotspots are
+        retained in the project and switched off.
       </p>
       <section className="admin-card mt-8">
         <h2 className="font-serif text-3xl">Daily rates</h2>
@@ -55,7 +56,7 @@ function LaunchNotes() {
         <h2 className="font-serif text-3xl">Launch checks</h2>
         <ul className="mt-4 list-disc space-y-3 pl-5 leading-7">
           <li>
-            The reopening strip and showroom pill end at midnight IST on 14
+            The opening strip and showroom pill end at midnight IST on 14
             December 2026.
           </li>
           <li>

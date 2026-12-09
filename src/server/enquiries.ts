@@ -178,7 +178,7 @@ export const submitEnquiry = createServerFn({ method: 'POST' })
     if (!attempt)
       return {
         error:
-          'Please reopen the website to start an enquiry, or contact the shop.',
+          'Please reload the website to start an enquiry, or contact the shop.',
       }
     const previous = await db
       .select({ id: enquiries.id, name: enquiries.name })
@@ -194,7 +194,7 @@ export const submitEnquiry = createServerFn({ method: 'POST' })
     if (age > 24 * 3600000)
       return {
         error:
-          'This enquiry session has expired. Please contact us on WhatsApp or reopen the website.',
+          'This enquiry session has expired. Please contact us on WhatsApp or reload the website.',
       }
     if (attempt.state !== 'ready')
       return {
@@ -320,20 +320,18 @@ export const submitEnquiry = createServerFn({ method: 'POST' })
         })
       }
       insertStarted = true
-      await db
-        .insert(enquiries)
-        .values({
-          id,
-          receiptHash,
-          ...checked.data,
-          phone: `+91${checked.data.phone}`,
-          photos: JSON.stringify(photos),
-          status: 'new',
-          notificationStatus: notificationConfigured()
-            ? 'pending'
-            : 'not_configured',
-          createdAt: new Date().toISOString(),
-        })
+      await db.insert(enquiries).values({
+        id,
+        receiptHash,
+        ...checked.data,
+        phone: `+91${checked.data.phone}`,
+        photos: JSON.stringify(photos),
+        status: 'new',
+        notificationStatus: notificationConfigured()
+          ? 'pending'
+          : 'not_configured',
+        createdAt: new Date().toISOString(),
+      })
       await db
         .update(enquiryAttempts)
         .set({ state: 'saved' })

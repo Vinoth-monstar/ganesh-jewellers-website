@@ -69,7 +69,7 @@ export const Route = createRootRoute({
         },
         {
           rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Mukta+Malar:wght@400;500;600&family=Noto+Serif+Tamil:wght@400&display=swap',
+          href: 'https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,600&family=Mukta:wght@400;600&family=Mukta+Malar:wght@400;600&family=Noto+Serif+Tamil:wght@600&display=swap',
         },
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'apple-touch-icon', sizes: '512x512', href: '/favicon-512.png' },

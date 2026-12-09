@@ -1,19 +1,15 @@
-import { useState } from 'react'
 import {
   ArrowUpRight,
   Clock3,
   Mail,
   MapPin,
   MessageCircle,
-  Navigation,
   Phone,
 } from 'lucide-react'
-import { SectionLabel, TempleMotif } from './Brand'
+import { SectionLabel } from './Brand'
 import { directionsUrl, shop, whatsappUrl } from '@/content/site'
 import { track } from '@/lib/tracking'
 export function Visit() {
-  const [loaded, setLoaded] = useState(false)
-  const mapUrl = `https://maps.google.com/maps?q=${encodeURIComponent(`Ganesh Jewellers, ${shop.address}`)}&output=embed`
   return (
     <section id="visit" className="section-space">
       <div className="page-width grid gap-12 lg:grid-cols-2 lg:gap-20">
@@ -80,7 +76,7 @@ export function Visit() {
             </a>
           </div>
           <a
-            href={shop.businessProfile || directionsUrl}
+            href={directionsUrl}
             target="_blank"
             rel="noreferrer"
             className="btn btn-maroon mt-8"
@@ -100,44 +96,14 @@ export function Visit() {
             </a>
           )}
         </div>
-        <div className="brand-map relative flex min-h-96 flex-col items-center justify-center border border-gold/40 bg-soft px-7 py-12 text-center lg:min-h-[500px]">
-          {loaded ? (
-            <>
-              <iframe
-                title="Address map for Ganesh Jewellers in Dharavi"
-                src={mapUrl}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="absolute inset-0 h-full w-full border-0"
-              />
-              <div className="absolute inset-x-3 bottom-3 bg-cream p-3 text-xs text-deep">
-                Address-based map · Use directions to plan your visit.
-              </div>
-            </>
-          ) : (
-            <>
-              <TempleMotif className="h-28 w-24 text-maroon/40" />
-              <p className="mt-5 font-serif text-3xl">
-                Find us on 90 Feet Road
-              </p>
-              <p className="mt-3 max-w-xs text-sm text-deep/75">
-                Opposite Kamaraj School, Dharavi. Load the address map when you
-                need it.
-              </p>
-              <button
-                type="button"
-                className="btn btn-outline mt-7"
-                onClick={() => setLoaded(true)}
-              >
-                <Navigation size={16} />
-                Load Google map
-              </button>
-              <p className="mt-4 max-w-xs text-[11px] text-deep/65">
-                Loading the map connects to Google Maps. Our exact Business
-                Profile link is awaiting confirmation.
-              </p>
-            </>
-          )}
+        <div className="brand-map">
+          <iframe
+            title="Ganesh Jewellers on Google Maps"
+            src={shop.mapEmbedUrl}
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
         </div>
       </div>
     </section>

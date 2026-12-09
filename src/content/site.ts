@@ -7,17 +7,22 @@ export const shop = {
   email: 'contact@ganeshjewellers.com',
   whatsapp: '918452956123',
   address:
-    'Shop No. 10, A Wing, Dhuri Tower, Muslim Nagar, Kamala Nehru Nagar, Rajiv Gandhi Nagar, Dharavi, Mumbai 400017',
-  landmark: 'Opposite Kamaraj School on 90 Feet Road.',
+    'Shop No. 10 & 11, A Wing, Dhuri Tower, Muslim Nagar, Kamala Nehru Nagar, Rajiv Gandhi Nagar, Dharavi, Mumbai 400017',
+  landmark: 'Opposite Kamaraj School, 90 Feet Road.',
   hours: 'Tuesday to Sunday, 10:30 am to 9 pm',
   instagram: 'https://www.instagram.com/gbvjewels/',
-  businessProfile: '',
+  businessProfile: 'https://www.google.com/maps?cid=17033829129608160328',
+  mapEmbedUrl:
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3643.838134686995!2d72.8557019!3d19.040870599999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c8d4400333f5%3A0xec64515822fee448!2sGanesh%20Jewellers!5e1!3m2!1sen!2sin!4v1796836118791!5m2!1sen!2sin',
+  latitude: 19.0408706,
+  longitude: 72.8557019,
   facebook: '',
   approvedTamil: null as null | { name: string; slogan: string },
 }
-export const reopeningEndsAt = '2026-12-14T00:00:00+05:30'
-export const isReopeningPeriod = (now = Date.now()) =>
-  now < new Date(reopeningEndsAt).getTime()
+export const openingDate = 'Sunday 13 December 2026'
+export const openingNoticeEndsAt = '2026-12-14T00:00:00+05:30'
+export const isOpeningPeriod = (now = Date.now()) =>
+  now < new Date(openingNoticeEndsAt).getTime()
 export const mainMessage =
   "Hi Ganesh Jewellers, I saw your website and I'd like to know more."
 export const designMessage =
@@ -28,7 +33,7 @@ export const afterFormMessage =
   'Hi Ganesh Jewellers, I just sent an enquiry on your website. Here is the design photo.'
 export const whatsappUrl = (message = mainMessage) =>
   `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent(message)}`
-export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`Ganesh Jewellers, ${shop.address}`)}`
+export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${shop.latitude},${shop.longitude}`)}`
 export const navLinks = [
   { id: 'our-story', label: 'Our story' },
   { id: 'showroom', label: 'Showroom' },
@@ -42,7 +47,7 @@ export const storyParagraphs = [
   'He set up as an independent karigar at a Ganesh temple in Dharavi, making jewellery for the families who came to him there. Because it all began at the temple, he called the business Ganesh Jewellers.',
   'His son, Senthilvel Achary, joined him at 16. Father and son worked side by side, and the workshop grew to 15–20 karigars and thousands of regular customers. People kept coming back because the gold was right, the piece was made the way they asked for it, and they were treated like family.',
   'We never advertised. More than 1 lakh customers have found us the way most people in Dharavi find anything worth trusting: a mother told her daughter, a neighbour told a neighbour. Relatives in Tamil Nadu and abroad still order through their family here.',
-  'Today Senthilvel Achary and his three sons run the showroom on 90 Feet Road. Our pieces carry the GBV seal, and customers look for it. We make only 916 gold, and every piece is BIS hallmarked and sealed with HUID at a government-authorised centre before it reaches you.',
+  'Today Senthilvel Achary and his three sons run the showroom on 90 Feet Road. Our pieces carry the GBV trademark, and customers look for it. We make only 916 gold, and every piece is BIS hallmarked and sealed with HUID at a government-authorised centre before it reaches you.',
 ]
 export const milestones = [
   {
@@ -67,8 +72,8 @@ export const milestones = [
   },
   {
     marker: 'Third generation',
-    title: 'The GBV seal',
-    text: 'David, Ganesh and Balasubramaniam Achary join the business. Customers come to know our work by the GBV seal.',
+    title: 'The GBV trademark',
+    text: 'David, Ganesh and Balasubramaniam Achary join the business. Customers come to know our work by the GBV trademark.',
   },
   {
     marker: '2026',
@@ -121,7 +126,7 @@ export const familyPhoto: { enabled: boolean; src: string; alt: string } = {
   alt: 'The Achary family',
 }
 export const familyMessage = [
-  'We come from a goldsmith family in Tamil Nadu, and this skill has been in our hands for generations. It took us from one workbench in a Dharavi temple to a shop people know by its GBV seal.',
+  'We come from a goldsmith family in Tamil Nadu, and this skill has been in our hands for generations. It took us from one workbench in a Dharavi temple to a shop people know by its GBV trademark.',
   'People trust us because we give them the right quality, make each piece the way they want it, and understand what that jewellery means to their family. We are their family jeweller, not just another shop.',
   'We make only 916 gold. Every piece is BIS hallmarked and sealed with HUID at a government-authorised centre before we hand it over.',
   'If this is your first visit, welcome. Here, tradition, trust and your happiness come first.',

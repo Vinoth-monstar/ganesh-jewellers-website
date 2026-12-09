@@ -1,3 +1,4 @@
+import { shop } from '@/content/site'
 import { Buffer } from 'node:buffer'
 import { z } from 'zod'
 import { getEnquiryPhotoStore } from './enquiry-storage.server'
@@ -55,7 +56,7 @@ export async function deliverEnquiryNotification(
       to: [to],
       cc: [cc],
       subject: `Ganesh Jewellers: ${enquiry.lookingFor}`,
-      text: `New website enquiry\n\nName: ${enquiry.name}\nPhone: ${enquiry.phone}\nLooking for: ${enquiry.lookingFor}\n\n${enquiry.message || 'No additional message.'}\n\nReference: ${enquiry.id}\nReceived: ${enquiry.createdAt}\nDesign photographs: ${photos.length}`,
+      text: `New website enquiry\n\nName: ${enquiry.name}\nPhone: ${enquiry.phone}\nLooking for: ${enquiry.lookingFor}\n\n${enquiry.message || 'No additional message.'}\n\nReference: ${enquiry.id}\nReceived: ${enquiry.createdAt}\nDesign photographs: ${photos.length}\n\nVisit ${shop.name}\n${shop.address}\n${shop.landmark}\n${shop.hours} · Closed on Mondays`,
       ...(attachments.length ? { attachments } : {}),
     }),
     signal: AbortSignal.timeout(15000),

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { afterEach, test } from 'node:test'
 import {
-  isReopeningPeriod,
+  isOpeningPeriod,
   lookingForOptions,
   golden9Message,
   shop,
@@ -49,13 +49,10 @@ function configureMail() {
   process.env.ENQUIRY_CC_EMAIL = 'copy@example.test'
 }
 
-test('reopening notices end at midnight IST on 14 December, independently of host timezone', () => {
-  assert.equal(isReopeningPeriod(Date.parse('2026-12-13T23:59:59+05:30')), true)
-  assert.equal(
-    isReopeningPeriod(Date.parse('2026-12-14T00:00:00+05:30')),
-    false,
-  )
-  assert.equal(isReopeningPeriod(Date.parse('2026-12-14T12:00:00Z')), false)
+test('opening notices end at midnight IST on 14 December, independently of host timezone', () => {
+  assert.equal(isOpeningPeriod(Date.parse('2026-12-13T23:59:59+05:30')), true)
+  assert.equal(isOpeningPeriod(Date.parse('2026-12-14T00:00:00+05:30')), false)
+  assert.equal(isOpeningPeriod(Date.parse('2026-12-14T12:00:00Z')), false)
 })
 test('Golden 9 opens the configured WhatsApp number with the exact approved message', () => {
   const url = new URL(whatsappUrl(golden9Message))

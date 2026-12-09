@@ -125,7 +125,7 @@ export function Footer() {
             )}
           </div>
         </div>
-        <div className="mt-12 flex flex-wrap items-start justify-between gap-4 border-t border-gold/25 pt-7 text-[11px] leading-6 text-cream/70">
+        <div className="mt-12 flex flex-wrap items-start justify-between gap-4 border-t border-gold/25 pt-7 text-xs leading-6 text-cream/70">
           <p>
             © 2026 Ganesh Jewellers.
             <br />

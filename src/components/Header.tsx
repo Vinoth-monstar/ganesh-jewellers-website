@@ -4,7 +4,7 @@ import { Menu, X, MessageCircle, Phone, ArrowUpRight } from 'lucide-react'
 import { Brand } from './Brand'
 import { directionsUrl, shop, navLinks, whatsappUrl } from '@/content/site'
 import { track } from '@/lib/tracking'
-export function Header({ showReopening }: { showReopening: boolean }) {
+export function Header({ showOpening }: { showOpening: boolean }) {
   const [open, setOpen] = useState(false)
   return (
     <>
@@ -13,9 +13,10 @@ export function Header({ showReopening }: { showReopening: boolean }) {
       </a>
       <div className="announcement">
         <span className="inline-block size-1 rounded-full bg-gold" />{' '}
-        {showReopening ? (
+        {showOpening ? (
           <>
-            Our renovated showroom reopens on 10 December. Come and see us. ·{' '}
+            Our newly renovated store opens on Sunday 13 December. Come and see
+            us. ·{' '}
             <a
               href={directionsUrl}
               target="_blank"
@@ -27,7 +28,7 @@ export function Header({ showReopening }: { showReopening: boolean }) {
             </a>
           </>
         ) : (
-          <>Three generations. One family. A new chapter on 90 Feet Road.</>
+          <>Now open · Our newly renovated store on 90 Feet Road.</>
         )}{' '}
         <span className="inline-block size-1 rounded-full bg-gold" />
       </div>

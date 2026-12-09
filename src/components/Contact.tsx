@@ -12,7 +12,7 @@ import { invalidInput, validateInput } from '@/lib/monstarx/validation'
 import { compressPhotos } from '@/lib/photo-compression'
 import { checkEnquiry, prepareEnquiry, submitEnquiry } from '@/server/enquiries'
 import { track } from '@/lib/tracking'
-import { SectionLabel, TempleMotif } from './Brand'
+import { SectionLabel, JewelleryMotif } from './Brand'
 import { Captcha } from './Captcha'
 
 type Ticket = { id: string; receipt: string }
@@ -239,7 +239,7 @@ export function Contact() {
               {shop.email}
             </a>
           </p>
-          <TempleMotif className="mt-8 h-[150px] w-[129px] text-gold" />
+          <JewelleryMotif className="mt-8 h-[150px] w-[129px] text-gold" />
         </div>
         <div className="min-w-0 border border-gold/35 bg-soft/40 p-6 sm:p-9">
           {savedName ? (

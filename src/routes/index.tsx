@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { isReopeningPeriod } from '@/content/site'
+import { isOpeningPeriod } from '@/content/site'
 import { createFileRoute } from '@tanstack/react-router'
 import { Header } from '@/components/Header'
 import { Hero } from '@/components/Hero'
@@ -16,26 +16,26 @@ import { getRates } from '@/server/rates'
 export const Route = createFileRoute('/')({
   loader: async () => ({
     rates: await getRates(),
-    showReopening: isReopeningPeriod(),
+    showOpening: isOpeningPeriod(),
   }),
   component: Home,
 })
 function Home() {
   const data = Route.useLoaderData()
-  const [showReopening, setShowReopening] = useState(data.showReopening)
+  const [showOpening, setShowOpening] = useState(data.showOpening)
   useEffect(() => {
-    const update = () => setShowReopening(isReopeningPeriod())
+    const update = () => setShowOpening(isOpeningPeriod())
     update()
     const timer = window.setInterval(update, 1000)
     return () => window.clearInterval(timer)
   }, [])
   return (
     <>
-      <Header showReopening={showReopening} />
+      <Header showOpening={showOpening} />
       <main id="main-content">
         <Hero />
         <Heritage />
-        <Showroom showReopening={showReopening} />
+        <Showroom showOpening={showOpening} />
         <Offerings />
         <Rates rates={data.rates} />
         <Contact />

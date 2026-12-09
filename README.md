@@ -44,9 +44,9 @@ Data lives in the D1 database bound as `DB` (see `src/lib/db.ts`); user accounts
 
 ## December 2026 launch update
 
-The supplied trademarked logos are stored in `public/brand/`. The launch page uses no jewellery, founder, family or showroom photographs. Approved family hotspots remain disabled in `src/content/site.ts`. Reopening notices end at `2026-12-14T00:00:00+05:30`.
+The supplied trademarked logos are stored in `public/brand/`. The hero uses an AI-generated temple jewellery inspiration image, approved as a direction in the client's latest feedback; it is not a photograph of shop inventory. Responsive WebP versions live in `public/images/`. Official logos and all copy remain separate from the image. No founder, family or showroom photographs are displayed. Approved family hotspots remain disabled in `src/content/site.ts`. Opening notices end at `2026-12-14T00:00:00+05:30`.
 
-Opening hours are Tuesday–Sunday, 10:30–21:00 IST; closed Monday. Contact details and the WhatsApp number live in `src/content/site.ts`. Tamil copy remains hidden until approved.
+Opening hours are Tuesday–Sunday, 10:30–21:00 IST; closed Monday. The newly renovated store opens on Sunday 13 December 2026 at Shop No. 10 & 11. Contact details and the WhatsApp number live in `src/content/site.ts`. Tamil copy remains hidden until approved.
 
 ### Rates
 
@@ -61,3 +61,17 @@ Email delivery uses the [Resend send-email API](https://resend.com/docs/api-refe
 Enquiries are committed before notification delivery; the inbox records `sent`, `failed`, `pending`, or `not_configured`. Notification failure does not cause the visitor to resubmit a saved enquiry. A storage failure before the database insert releases the receipt for an explicit retry. Once the insert starts, receipt checks reconcile uncertain outcomes without repeating writes.
 
 Before launch, supply the shop-approved day rates and mail credentials, verify actual delivery to both inboxes with a photo, and confirm the production URL/indexing policy. Local build and mocked email tests do not certify real delivery.
+
+## 9 December customer feedback
+
+The interface uses darker maroon tokens, Source Serif 4 Semibold headings, and Mukta with Mukta Malar for Tamil body text. All visible text has a minimum size of 14 px. Jewellery line-art watermarks replace every stepped gopuram; the supplied logo artwork is preserved.
+
+The Google Maps iframe is the official share/embed for the verified Ganesh Jewellers listing (matched against phone, Instagram and Dhuri Tower address). It loads lazily without a click or an additional Embed API key. Directions use that listing's verified coordinates. Google currently shows the old Shop 10 address and hours; Being Social must update the Business Profile separately. Site text and structured data use the approved Shop 10 & 11 address and 10:30–21:00 hours.
+
+### Rate refresh and deployment
+
+Apply all migrations, including `0003_market_rate_change.sql`, before starting or deploying the new code. The Worker entry `src/worker.ts` serves the app and handles Cloudflare scheduled events. The UTC cron covers 10:30–21:00 IST at 15-minute intervals; shared server policy excludes Mondays and closed hours. Manual shop rates override the feed and pause unneeded provider calls. Concurrent visitors share one database refresh claim.
+
+Configure `GOLDAPI_API_KEY` as a server-only secret in each environment. Shop-hour refresh needs approximately 84 provider calls per open day for two metal quotes; confirm the account's quota before launch. Browser tabs refresh every 15 minutes and on focus/visibility return without clearing the enquiry form. Missing keys and provider failures retain the last good cache. Freshness comes from the provider's quote timestamp, never the fetch timestamp. Outside shop hours or after 15 minutes without a current quote, the board shows the last available rate, not a Live label. Older manual overrides also keep their real date. Previous-close movement is displayed only when provided by GoldAPI.
+
+The local preview may be initialized with a genuine last-available quote from the published site when a local GoldAPI key is unavailable. It must retain the quote's original timestamp and is not a substitute for testing the configured production feed. International market quotes are not Mumbai showroom rates: compare against IBJA and use the shop override if appropriate before publishing.

@@ -1,23 +1,35 @@
 import { Link } from '@tanstack/react-router'
 
-export function TempleMotif({ className = '' }: { className?: string }) {
+// A temple-jewellery necklace watermark, drawn as line art rather than a photograph.
+export function JewelleryMotif({ className = '' }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 150 175"
+      viewBox="0 0 240 300"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
       aria-hidden="true"
       className={className}
     >
-      <path d="M12 163h126M20 157h110v-16H20zM28 136h94v-16H28zM35 115h80V99H35zM43 94h64V78H43zM50 73h50V57H50zM58 52h34V36H58zM66 31h18V20H66zM75 4v16M70 12h10M64 163v-24h22v24" />
-      {[145, 124, 103, 82, 61, 40].map((y, i) => (
-        <path
-          key={y}
-          d={`M${26 + i * 8} ${y}l7 -7 7 7m${64 - i * 16} 0l7 -7 7 7`}
-        />
-      ))}
-      <path d="M6 169h138M38 157v-9m12 9v-9m50 9v-9m12 9v-9" />
+      <path d="M32 20C28 120 52 210 120 227C188 210 212 120 208 20M44 23C41 116 63 197 120 212C177 197 199 116 196 23M57 28C55 111 73 182 120 196C167 182 185 111 183 28" />
+      {[0, 1, 2, 3, 4, 5, 6].map((i) => {
+        const angle = (i / 6) * Math.PI
+        const x = 120 - 76 * Math.cos(angle)
+        const y = 91 + 118 * Math.sin(angle)
+        return (
+          <g key={i}>
+            <circle cx={x} cy={y} r="6" />
+            <circle cx={x} cy={y} r="2" />
+          </g>
+        )
+      })}
+      <path d="M120 222c-23 9-39 23-39 39c0 18 18 30 39 34c21-4 39-16 39-34c0-16-16-30-39-39Z" />
+      <path d="M120 234c-15 9-26 18-26 28c0 12 12 21 26 25c14-4 26-13 26-25c0-10-11-19-26-28Z" />
+      <path d="M106 261c4-10 9-15 14-17c5 2 10 7 14 17c-6 4-10 5-14 5s-8-1-14-5ZM120 266v13M108 274h24M88 267l-9 7m73-7 9 7" />
+      <circle cx="120" cy="230" r="3" />
+      <path d="M32 20l6-9 6 12m139 5 6-10 7 5M103 291l-3 7m20-3v5m17-9 3 7" />
     </svg>
   )
 }

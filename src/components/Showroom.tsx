@@ -12,7 +12,7 @@ const spaces = [
   { name: 'South Indian silver', icon: 'anklet' },
   { name: 'Gold coins', icon: 'coins' },
 ] as const
-export function Showroom({ showReopening }: { showReopening: boolean }) {
+export function Showroom({ showOpening }: { showOpening: boolean }) {
   return (
     <section id="showroom" className="section-space bg-soft/50">
       <div className="page-width">
@@ -24,9 +24,9 @@ export function Showroom({ showReopening }: { showReopening: boolean }) {
               <br />
               on <em>90 Feet Road</em>
             </h2>
-            {showReopening && (
-              <p className="reopening-pill">
-                Reopening on 10 December after renovation
+            {showOpening && (
+              <p className="opening-pill">
+                New Store Opening · Sunday 13 December
               </p>
             )}
           </div>

@@ -7,7 +7,7 @@ import {
   milestones,
   storyParagraphs,
 } from '@/content/site'
-import { SectionLabel, TempleMotif } from './Brand'
+import { SectionLabel, JewelleryMotif } from './Brand'
 
 // Retained for use once the family supplies and enables its approved group photograph.
 function FamilyHotspots() {
@@ -68,7 +68,7 @@ export function Heritage() {
   return (
     <>
       <section id="our-story" className="section-space relative">
-        <TempleMotif className="pointer-events-none absolute bottom-5 right-4 h-72 w-56 text-gold/10" />
+        <JewelleryMotif className="pointer-events-none absolute bottom-5 right-4 h-72 w-56 text-gold/10" />
         <div className="page-width grid items-center gap-12 md:grid-cols-[.85fr_1.15fr] lg:gap-24">
           <div className="relative founder-wrap">
             <div className="founder-card">
@@ -89,7 +89,7 @@ export function Heritage() {
             </div>
             <div className="absolute -bottom-5 -right-3 border border-gold/50 bg-cream p-5 text-center sm:-right-6">
               <span className="block font-serif text-4xl">1953</span>
-              <span className="text-[9px] tracking-[.15em] uppercase">
+              <span className="text-xs tracking-[.15em] uppercase">
                 The beginning of our story
               </span>
             </div>
