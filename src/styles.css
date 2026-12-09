@@ -406,11 +406,14 @@ h3 {
 }
 .brand-header .brand-ganesh {
   width: auto;
-  height: 52px;
+  height: 64px;
 }
 .brand-header .brand-gbv {
   width: auto;
-  height: 52px;
+  height: 64px;
+}
+.brand-header .brand-divider {
+  height: 48px;
 }
 .brand-footer {
   align-items: center;
@@ -606,7 +609,7 @@ h3 {
 @media (max-width: 1279px) {
   .brand-header .brand-ganesh,
   .brand-header .brand-gbv {
-    height: 44px;
+    height: 60px;
   }
 }
 @media (max-width: 1023px) {
@@ -663,12 +666,17 @@ h3 {
   .site-header .min-h-23 {
     min-height: 76px;
   }
-  .brand-header .brand-ganesh {
-    height: 36px;
+  .brand-header {
+    gap: 8px;
   }
-  .brand-header .brand-gbv,
+  .brand-header .brand-ganesh {
+    height: 52px;
+  }
+  .brand-header .brand-gbv {
+    height: 46px;
+  }
   .brand-header .brand-divider {
-    display: none;
+    height: 36px;
   }
   .mobile-contact-bar {
     display: grid;
