@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ganesh-jewellers-website",
+  "compatibility_date": "2025-09-02",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "main": "@tanstack/react-start/server-entry",
+  "observability": {
+    "enabled": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ganesh-jewellers-website-db",
+      "database_id": "8edc923b-3cb0-4491-9461-9ca321176a6e",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
