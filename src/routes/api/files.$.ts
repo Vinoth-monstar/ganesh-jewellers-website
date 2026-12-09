@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { currentUser } from '@/lib/session.server'
+import { adminIdentity } from '@/lib/admin.server'
 import { storage } from '@/lib/storage'
 
 /**
@@ -13,11 +14,22 @@ export const Route = createFileRoute('/api/files/$')({
       GET: async ({ params }) => {
         const key = decodeURIComponent(params._splat ?? '')
         if (!key) return new Response('Not found', { status: 404 })
-        if (key.startsWith('public/')) return Response.redirect(storage.publicUrl(key), 302)
-        if (!(await currentUser())) return new Response('Sign in to access this file', { status: 401 })
+        if (key.startsWith('public/'))
+          return Response.redirect(storage.publicUrl(key), 302)
+        if (!(await currentUser()))
+          return new Response('Sign in to access this file', { status: 401 })
+        if (key.startsWith('enquiries/') && !(await adminIdentity())?.isAdmin)
+          return new Response('Administrator access is required.', {
+            status: 403,
+          })
         const file = await storage.get(key)
         if (!file) return new Response('Not found', { status: 404 })
-        return new Response(file.body, { headers: { 'content-type': file.contentType, 'cache-control': 'private, no-cache' } })
+        return new Response(file.body, {
+          headers: {
+            'content-type': file.contentType,
+            'cache-control': 'private, no-cache',
+          },
+        })
       },
     },
   },

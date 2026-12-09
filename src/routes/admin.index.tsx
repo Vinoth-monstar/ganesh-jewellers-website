@@ -1,39 +1,94 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-
 export const Route = createFileRoute('/admin/')({ component: LaunchNotes })
-
-const pending = [
-  ['Family and showroom photographs', 'Supply the founder portrait, timeline photographs, family group photograph and six showroom photographs. Confirm names, roles, quotes, dates and hotspot positions. Labelled spaces remain until approval.'],
-  ['Brand artwork and Tamil', 'Supply both approved trademark artworks, GBV favicon artwork and Being Social’s approved Tamil text. No Tamil translation or family endorsement has been invented.'],
-  ['Email and Google Sheet delivery', 'Supply the recipient and copy addresses, and approve the Sheet destination and access. Enquiries are saved in the private inbox now; email notifications, photo attachments and Sheet delivery are not active.'],
-  ['Security challenge', 'Configure PUBLIC_HCAPTCHA_SITE_KEY and HCAPTCHA_SECRET in Backend → Secrets together; set CAPTCHA_HOSTNAME to the production hostname. Honeypot, submission timing and rate safeguards already apply. Verify the challenge and image-upload journeys before launch.'],
-  ['Business listing and local search', 'Supply the exact Google Business Profile and approved social/listing links. Verify the address, phone and coordinates against that profile before completing JewelryStore structured details in Tools → Reach → SEO/GEO. No review score or map coordinates have been invented.'],
-  ['Production address and indexing', 'Set the approved website address in Tools → Reach → SEO/GEO and review its indexing setting. Preview currently blocks indexing; the sitemap is withheld while the production address is missing. Canonical and absolute sharing links depend on that address. Publish again, verify those links and the sitemap, then submit it in Search Console. Private staff pages must remain excluded.'],
-  ['Customer reviews', 'Supply approved written or video reviews with permission for names and photographs. Reviews remain unpublished until approved.'],
-]
-
 function LaunchNotes() {
-  return <article className="max-w-5xl pb-12">
-    <p className="text-xs uppercase tracking-[.2em] text-maroon">Being Social · Launch handover</p>
-    <h1 className="mt-3 font-serif text-4xl sm:text-5xl">Showroom website launch notes</h1>
-    <p className="mt-5 max-w-3xl leading-relaxed">The website is prepared for manual shop rates and secure design enquiries. This checklist separates implemented features from approvals and delivery services still to arrange. It is a staff reference, not a claim that launch testing is complete.</p>
-    <section className="mt-9 border border-gold/35 bg-soft/50 p-6 sm:p-8" aria-labelledby="ready-heading">
-      <h2 id="ready-heading" className="font-serif text-3xl">Ready to manage</h2>
-      <ul className="mt-4 list-disc space-y-3 pl-5 leading-relaxed">
-        <li>Use <Link to="/admin/rates" className="underline underline-offset-4">Daily rates</Link> to enter 22K, 24K and silver rates per gram. No shop rates have been invented and no feed subscription is active.</li>
-        <li>Use the <Link to="/admin/enquiries" search={{ page: 1 }} className="underline underline-offset-4">Enquiry inbox</Link> to read saved enquiries and download their private design photographs. Staff authority is checked before access.</li>
-        <li>WhatsApp and Call use +91 84529 56123. Customers attach their own photographs when using the post-enquiry WhatsApp handoff.</li>
-        <li>Generated photographs show jewellery only. Family and showroom spaces remain labelled; customer reviews remain hidden.</li>
-      </ul>
-    </section>
-    <section className="mt-10" aria-labelledby="approval-heading"><h2 id="approval-heading" className="font-serif text-3xl">Awaiting approval or setup</h2><div className="mt-5 grid gap-4 sm:grid-cols-2">{pending.map(([title, text]) => <div key={title} className="min-w-0 border border-gold/30 p-5 [overflow-wrap:anywhere]"><h3 className="text-lg font-semibold">{title}</h3><p className="mt-3 text-sm leading-relaxed">{text}</p></div>)}</div></section>
-    <section className="mt-10" aria-labelledby="analytics-heading"><h2 id="analytics-heading" className="font-serif text-3xl">Conversion reporting</h2><p className="mt-4 leading-relaxed">Google Analytics starts receiving events after its connection supplies PUBLIC_GA_MEASUREMENT_ID. Reporting is not yet connected. The site sends the five agreed events below without names, mobile numbers, messages or photograph links. Staff pages are not tracked.</p><ul className="mt-4 list-disc space-y-2 pl-5 text-sm">{['whatsapp_click', 'call_click', 'form_submit', 'directions_click', 'rates_section_view'].map(event => <li key={event}><code>{event}</code></li>)}</ul><p className="mt-4 text-sm leading-relaxed">Confirm the required visitor privacy notice and consent policy before enabling analytics. Verify all five actions in GA4 DebugView or Realtime after connection. Enquiry success is reported only after a confirmed save.</p></section>
-    <section className="mt-10" aria-labelledby="feed-heading"><h2 id="feed-heading" className="font-serif text-3xl">Rate-feed shortlist for Surya</h2><p className="mt-4 leading-relaxed">Keep manual rates at launch. These public provider claims were reviewed on 28 November 2026; pricing and terms need reconfirmation before approval. No account, subscription or feed has been activated.</p>
-      <div className="mt-5 space-y-4">
-        <div className="border border-gold/30 p-6"><h3 className="text-xl font-semibold"><a href="https://www.goldapi.io/" target="_blank" rel="noreferrer" className="underline underline-offset-4">GoldAPI.io ↗</a></h3><p className="mt-3 leading-relaxed">Lists INR pairs for gold and silver, gram units and 22K/24K melt-price fields. Public plans advertise real-time updates; Pro is listed at US$99/month. The introductory allowance is 150 requests/month, which is not sufficient for continuous 15–30 minute refreshes. These are metal-market or melt values, not verified Ganesh Jewellers retail rates.</p></div>
-        <div className="border border-gold/30 p-6"><h3 className="text-xl font-semibold"><a href="https://metals-api.com/pricing" target="_blank" rel="noreferrer" className="underline underline-offset-4">Metals-API ↗</a></h3><p className="mt-3 leading-relaxed">Advertises any base currency and Indian city symbols including Mumbai. Silver is listed at US$79.99/month with 60-second updates and the India endpoint; lower plans list 10-minute updates without that endpoint. Confirm INR responses, the India endpoint’s units and karat coverage, call allowance and retail methodology with the provider. Indian jewellery-retail accuracy has not been verified.</p></div>
-      </div><p className="mt-5 leading-relaxed"><strong>Recommendation:</strong> validate Metals-API’s Mumbai endpoint first against several days of the shop’s own 22K, 24K and silver quotes; consider GoldAPI only if a metal-market benchmark is acceptable. Obtain Ganesh’s and Surya’s approval of methodology, taxes, units, monthly cost and display rights. A future feed must retain shop overrides, a 15–30 minute server cache, IST timestamps and the last valid rate on failure.</p>
-    </section>
-    <section className="mt-10 border-t border-gold/30 pt-7"><h2 className="font-serif text-3xl">Before publishing</h2><p className="mt-4 leading-relaxed">Run browser QA for staff sign-in and sign-out, rate save and reload, invalid and successful enquiries, photo uploads, interrupted submissions, carousel controls and narrow-screen navigation. Check contrast and mobile performance on a mid-range Android device. These journeys and the document’s Lighthouse targets are not certified by a build check.</p><p className="mt-4 leading-relaxed">After publishing, verify the public sharing image and WhatsApp preview, live search tags, robots.txt, sitemap.xml and private-page protection. The launch remains subject to the approvals above.</p></section>
-  </article>
+  return (
+    <article className="max-w-4xl pb-12">
+      <p className="eyebrow">Being Social · Launch handover</p>
+      <h1 className="mt-3 font-serif text-4xl sm:text-5xl">
+        Showroom website launch notes
+      </h1>
+      <p className="body-copy mt-5">
+        The photo-free December launch uses the approved logos, founder story,
+        six-step timeline, four family cards and Golden 9 announcement. Family
+        photo hotspots are retained in the project and switched off.
+      </p>
+      <section className="admin-card mt-8">
+        <h2 className="font-serif text-3xl">Daily rates</h2>
+        <p className="mt-4 leading-7">
+          Enter the shop-approved 22K, 24K and silver prices per gram in{' '}
+          <Link to="/admin/rates" className="underline">
+            Daily rates
+          </Link>
+          . The website shows an IST timestamp. No invented rates or unapproved
+          market feed are used; until rates are supplied, visitors see the
+          contact fallback.
+        </p>
+      </section>
+      <section className="mt-9">
+        <h2 className="font-serif text-3xl">Enquiry delivery</h2>
+        <p className="mt-4 leading-7">
+          Enquiries are saved in the{' '}
+          <Link
+            to="/admin/enquiries"
+            search={{ page: 1 }}
+            className="underline"
+          >
+            private inbox
+          </Link>{' '}
+          before email is attempted. Photos use the private ENQUIRY_PHOTOS R2
+          bucket on Cloudflare, or the existing MonstarX storage service in
+          managed previews. Only authorised staff can download them.
+        </p>
+        <p className="mt-4 leading-7">
+          Set RESEND_API_KEY, ENQUIRY_FROM_EMAIL (a verified sender),
+          ENQUIRY_TO_EMAIL and ENQUIRY_CC_EMAIL to enable email notifications
+          with photo attachments. The shop recipient is
+          contact@ganeshjewellers.com. Delivery status appears on every inbox
+          record; an email failure does not undo the saved enquiry. Google Sheet
+          delivery is not enabled.
+        </p>
+      </section>
+      <section className="mt-9">
+        <h2 className="font-serif text-3xl">Launch checks</h2>
+        <ul className="mt-4 list-disc space-y-3 pl-5 leading-7">
+          <li>
+            The reopening strip and showroom pill end at midnight IST on 14
+            December 2026.
+          </li>
+          <li>
+            Before deploying, create the private R2 bucket named in
+            wrangler.jsonc and configure mail secrets. Verify an enquiry with a
+            photo in both inboxes.
+          </li>
+          <li>
+            Configure PUBLIC_HCAPTCHA_SITE_KEY and HCAPTCHA_SECRET together,
+            with CAPTCHA_HOSTNAME set to the production hostname.
+          </li>
+          <li>
+            Confirm the production website address and indexing policy. Staff
+            pages stay excluded from search.
+          </li>
+          <li>
+            Confirm the WhatsApp number and Google Business Profile hours with
+            the family. Tamil wording and future family/showroom photos are
+            optional follow-ups.
+          </li>
+          <li>
+            Golden 9 details remain provisional; do not add prices or terms
+            before approval.
+          </li>
+        </ul>
+      </section>
+      <section className="mt-9">
+        <h2 className="font-serif text-3xl">Conversion reporting</h2>
+        <p className="mt-4 leading-7">
+          PUBLIC_GA_MEASUREMENT_ID enables public-page reporting for
+          whatsapp_click, call_click, form_submit, directions_click and
+          rates_section_view. Enquiry content and staff pages are excluded.
+          Confirm the visitor privacy notice and consent policy before
+          activation.
+        </p>
+      </section>
+    </article>
+  )
 }

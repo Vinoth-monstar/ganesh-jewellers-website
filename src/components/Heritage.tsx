@@ -1,25 +1,205 @@
 import { useRef, useState } from 'react'
-import { Camera, ArrowRight, X } from 'lucide-react'
-import { familyMembers } from '@/content/site'
+import { X } from 'lucide-react'
+import {
+  familyMembers,
+  familyMessage,
+  familyPhoto,
+  milestones,
+  storyParagraphs,
+} from '@/content/site'
 import { SectionLabel, TempleMotif } from './Brand'
 
-export function PhotoPlaceholder({ title, note = 'Family photograph to be supplied', className = '' }: { title: string; note?: string; className?: string }) {
-  return <div className={`photo-placeholder ${className}`}><Camera size={27} strokeWidth={1}/><p className="font-serif text-xl">{title}</p><span className="text-[10px] uppercase tracking-[.14em]">{note}</span></div>
-}
-export function Heritage() {
+// Retained for use once the family supplies and enables its approved group photograph.
+function FamilyHotspots() {
   const [selected, setSelected] = useState<string | null>(null)
   const buttons = useRef<Record<string, HTMLButtonElement | null>>({})
-  const person = familyMembers.find(p => p.id === selected)
-  const milestones = [{ year: '1953', title: 'Where it all began', note: 'Founder / first workbench photo' }, { year: '[Year]', title: 'The first Ganesh Jewellers shop', note: 'Year and photograph to be supplied' }, { year: '[Year]', title: 'The second generation', note: 'Year and photograph to be supplied' }, { year: '[Year]', title: 'Before the renovation', note: 'Year and photograph to be supplied' }, { year: '2026', title: 'A new chapter on 90 Feet Road', note: 'Renovated showroom photo to come' }]
-  return <>
-    <section id="our-story" className="section-space relative">
-      <TempleMotif className="pointer-events-none absolute bottom-5 right-4 h-72 w-56 text-gold/10"/>
-      <div className="page-width grid items-center gap-12 md:grid-cols-[.85fr_1.15fr] lg:gap-24">
-        <div className="relative"><PhotoPlaceholder title="The founder" note="Portrait and name to be supplied by the family" className="aspect-[4/5]"/><div className="absolute -bottom-5 -right-3 border border-gold/50 bg-cream p-5 text-center sm:-right-6"><span className="block font-serif text-4xl">1953</span><span className="text-[9px] tracking-[.15em] uppercase">The beginning of our story</span></div></div>
-        <div><SectionLabel>Our story</SectionLabel><h2 className="section-title mt-5 max-w-lg">Three generations of gold,<br/><em>one family.</em></h2><div className="body-copy mt-7 space-y-4"><p>In 1953, [grandfather’s name] sat down at a goldsmith’s bench in Dharavi and began making jewellery for the families around him. We come from a goldsmith community, and he worked the way his elders had taught him: by hand, in pure gold, for people who would wear it for the rest of their lives.</p><p>That work became Ganesh Jewellers. Our pieces carry the GBV stamp, and customers look for it.</p><p>We never advertised. More than 1 lakh customers found us the way most people in Dharavi find anything worth trusting: a mother told her daughter, a neighbour told a neighbour, a family in Chennai asked a cousin in Mumbai where to buy the wedding thali. Relatives in Tamil Nadu and abroad still order through their family here.</p><p>Today the second and third generations run the showroom on 90 Feet Road. The workmanship hasn’t changed. Every gold piece is 916, BIS hallmarked with HUID, and every design is still made in our own hands.</p></div><div className="mt-7 flex items-center gap-4 border-t border-gold/30 pt-5"><span className="font-serif text-4xl">1 lakh+</span><span className="text-xs leading-5">customers.<br/>A trust passed down through generations.</span></div></div>
+  const person = familyMembers.find((p) => p.id === selected)
+  return (
+    <>
+      <div className="relative mt-10">
+        <img src={familyPhoto.src} alt={familyPhoto.alt} className="w-full" />
+        {familyMembers.map((p, i) => (
+          <button
+            ref={(el) => {
+              buttons.current[p.id] = el
+            }}
+            key={p.id}
+            className="hotspot"
+            style={{ left: `calc(${p.x}% - 23px)`, top: `${p.y}%` }}
+            aria-label={`Meet ${p.name}`}
+            aria-expanded={selected === p.id}
+            aria-controls="family-person-panel"
+            onClick={() => setSelected(selected === p.id ? null : p.id)}
+          >
+            {i + 1}
+            <span className="hotspot-name">{p.name}</span>
+          </button>
+        ))}
       </div>
-    </section>
-    <section className="bg-maroon py-16 text-cream" aria-labelledby="timeline-title"><div className="page-width"><SectionLabel>Since 1953</SectionLabel><div className="mt-4 flex flex-wrap items-end justify-between gap-5"><div><h2 id="timeline-title" className="font-serif text-3xl sm:text-4xl">From one goldsmith’s bench to 90 Feet Road</h2><p className="mt-3 text-sm text-cream/75">Old photos from the family album, in order.</p></div><span className="flex items-center gap-2 text-xs text-cream/75">The family album <ArrowRight size={15}/></span></div><div tabIndex={0} aria-label="Family timeline; scroll horizontally to see all five milestones" className="timeline-scroll mt-9 flex snap-x gap-5 overflow-x-auto pb-5">{milestones.map((m, i) => <figure key={m.title} className="min-w-0 w-56 shrink-0 snap-start"><PhotoPlaceholder title={m.title} note={m.note} className="aspect-[4/3] !border-gold/40 !bg-deep/20 !text-cream/75"/><figcaption className="mt-4 border-t border-gold/40 pt-3"><span className="font-serif text-2xl">{m.year}</span><p className="mt-1 text-xs text-cream/75">{i === 4 ? 'Our renovated showroom opens on 90 Feet Road.' : m.title}</p></figcaption></figure>)}</div></div></section>
-    <section className="section-space" aria-labelledby="family-title"><div className="page-width"><div className="mx-auto max-w-2xl text-center"><p className="eyebrow justify-center"><span className="h-px w-8 bg-gold"/>Generations of trust<span className="h-px w-8 bg-gold"/></p><h2 id="family-title" className="section-title mt-5">The family behind the counter</h2><p className="body-copy mt-5">The second and third generations run Ganesh Jewellers today, carrying on the work [grandfather’s name] began in 1953. Tap a marked face to meet them.</p></div><div className="relative mt-10"><PhotoPlaceholder title="Generations two & three, together" note="Family photo to be supplied · hotspot positions are illustrative" className="aspect-[16/9] min-h-72 pb-28 sm:pb-24"/>{familyMembers.map((p, i) => <button ref={el => { buttons.current[p.id] = el }} key={p.id} className="hotspot" style={{ left: `calc(${p.x}% - 23px)`, top: '64%' }} aria-label={`Meet ${p.name}`} aria-expanded={selected === p.id} aria-controls="family-person-panel" onClick={() => setSelected(selected === p.id ? null : p.id)}>{i + 1}<span className="hotspot-name">{p.name}</span></button>)}</div>{person && <div id="family-person-panel" className="family-panel grid gap-6 border border-gold/35 bg-soft p-6 sm:grid-cols-[100px_1fr_auto]" role="region" aria-label={`About ${person.name}`}><PhotoPlaceholder title="Portrait" note="Awaiting photo" className="aspect-square max-w-28 !p-2 [&_p]:text-sm [&_span]:text-[8px]"/><div><h3 className="font-serif text-3xl">{person.name}</h3><p className="text-xs text-maroon/80">{person.role}</p><p className="mt-3 text-sm">{person.quote}</p></div><button className="flex items-center gap-2 self-start bg-transparent text-sm text-maroon underline underline-offset-4" onClick={() => { const previous = selected; setSelected(null); if (previous) buttons.current[previous]?.focus() }}>Close<X size={15}/></button></div>}</div></section>
-  </>
+      {person && (
+        <div
+          id="family-person-panel"
+          className="family-panel mt-5 flex items-start justify-between gap-5 border border-gold/35 bg-soft p-6"
+          role="region"
+          aria-label={`About ${person.name}`}
+        >
+          <div>
+            <h3 className="font-serif text-3xl">{person.name}</h3>
+            <p className="mt-2 text-sm">{person.role}</p>
+            <p className="mt-3 text-sm">{person.quote}</p>
+          </div>
+          <button
+            className="flex items-center gap-2 bg-transparent text-sm text-maroon underline"
+            onClick={() => {
+              const previous = selected
+              setSelected(null)
+              if (previous) buttons.current[previous]?.focus()
+            }}
+          >
+            Close
+            <X size={15} />
+          </button>
+        </div>
+      )}
+    </>
+  )
+}
+export function Heritage() {
+  return (
+    <>
+      <section id="our-story" className="section-space relative">
+        <TempleMotif className="pointer-events-none absolute bottom-5 right-4 h-72 w-56 text-gold/10" />
+        <div className="page-width grid items-center gap-12 md:grid-cols-[.85fr_1.15fr] lg:gap-24">
+          <div className="relative founder-wrap">
+            <div className="founder-card">
+              <img
+                src="/brand/emblem-gold.svg"
+                alt=""
+                width={220}
+                height={131}
+                aria-hidden="true"
+              />
+              <p className="eyebrow mt-10 justify-center">Founder</p>
+              <h3 className="mt-4 font-serif text-[32px] leading-tight">
+                A. Balasubramanian
+                <br />
+                Achary
+              </h3>
+              <p className="mt-5 text-sm text-cream/80">Dharavi, 1953</p>
+            </div>
+            <div className="absolute -bottom-5 -right-3 border border-gold/50 bg-cream p-5 text-center sm:-right-6">
+              <span className="block font-serif text-4xl">1953</span>
+              <span className="text-[9px] tracking-[.15em] uppercase">
+                The beginning of our story
+              </span>
+            </div>
+          </div>
+          <div>
+            <SectionLabel>Our story</SectionLabel>
+            <h2 className="section-title mt-5 max-w-lg">
+              Three generations of gold,
+              <br />
+              <em>one family.</em>
+            </h2>
+            <div className="body-copy mt-7 space-y-4">
+              {storyParagraphs.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+            <div className="mt-7 flex items-center gap-4 border-t border-gold/30 pt-5">
+              <span className="font-serif text-4xl">1 lakh+</span>
+              <span className="text-xs leading-5">
+                customers.
+                <br />A trust passed down through generations.
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        className="bg-maroon py-16 text-cream"
+        aria-labelledby="timeline-title"
+      >
+        <div className="page-width">
+          <SectionLabel>Since 1953</SectionLabel>
+          <h2
+            id="timeline-title"
+            className="mt-4 font-serif text-3xl sm:text-4xl"
+          >
+            From a temple in Dharavi to 90 Feet Road
+          </h2>
+          <p className="mt-3 text-sm text-cream/75">
+            Seventy-three years, three generations, one family name.
+          </p>
+          <ol className="heritage-timeline">
+            {milestones.map((m) => (
+              <li key={m.marker}>
+                <p className="timeline-marker">{m.marker}</p>
+                <h3 className="mt-3 font-serif text-2xl font-semibold leading-tight">
+                  {m.title}
+                </h3>
+                <p className="mt-3 text-xs leading-6 text-cream/80">{m.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+      <section className="section-space" aria-labelledby="family-title">
+        <div className="page-width">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="eyebrow justify-center">
+              <span className="h-px w-8 bg-gold" />
+              Generations of trust
+              <span className="h-px w-8 bg-gold" />
+            </p>
+            <h2 id="family-title" className="section-title mt-5">
+              The family behind the counter
+            </h2>
+            <p className="body-copy mt-5">
+              Ganesh Jewellers is still run by the family. Senthilvel Achary
+              leads it, with his three sons beside him.
+            </p>
+          </div>
+          <div className="family-grid">
+            {familyMembers.map((p) => (
+              <article key={p.id} className="family-card">
+                <span className="family-initial" aria-hidden="true">
+                  {p.initial}
+                </span>
+                <h3 className="mt-5 font-serif text-2xl leading-tight">
+                  {p.name}
+                </h3>
+                <p className="mt-3 text-xs font-semibold text-maroon">
+                  {p.role}
+                </p>
+                <p className="mt-3 text-xs leading-6 text-deep/75">{p.quote}</p>
+              </article>
+            ))}
+          </div>
+          {familyPhoto.enabled && familyPhoto.src && <FamilyHotspots />}
+          <div className="family-message">
+            <img
+              src="/brand/gbv-icon-gold.svg"
+              alt="GBV Jewels logo"
+              width={110}
+              height={116}
+            />
+            <div>
+              <p className="eyebrow mb-6">A word from the family</p>
+              <blockquote className="space-y-4 font-serif text-2xl leading-relaxed">
+                {familyMessage.map((p, i) => (
+                  <p key={p}>
+                    {i === 0 ? '“' : ''}
+                    {p}
+                    {i === familyMessage.length - 1 ? '”' : ''}
+                  </p>
+                ))}
+              </blockquote>
+              <p className="mt-7 text-sm tracking-wide">The Achary family</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  )
 }
