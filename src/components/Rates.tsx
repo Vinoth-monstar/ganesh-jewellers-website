@@ -8,6 +8,8 @@ type RatesData = {
   gold24: number
   silver: number
   updatedAt: string
+  source: 'shop' | 'market'
+  stale: boolean
 } | null
 export function Rates({ rates }: { rates: RatesData }) {
   const validRates =
@@ -50,7 +52,11 @@ export function Rates({ rates }: { rates: RatesData }) {
             <em>in Mumbai</em>
           </h2>
           <p className="body-copy mt-5">
-            The shop's day rates, in Indian rupees per gram.
+            {validRates?.source === 'market'
+              ? 'Indicative international market rates in Indian rupees per gram, not the showroom’s own prices.'
+              : validRates?.source === 'shop'
+                ? 'The shop’s day rates, in Indian rupees per gram.'
+                : 'Gold and silver rates in Indian rupees per gram.'}
           </p>
         </div>
         {validRates ? (
@@ -79,7 +85,8 @@ export function Rates({ rates }: { rates: RatesData }) {
               ))}
             </div>
             <p className="mt-6 text-center text-sm">
-              Last updated {istTime(validRates.updatedAt)} IST.
+              {validRates.source === 'market' ? (validRates.stale ? 'Last available GoldAPI market rates' : 'GoldAPI market rates') : 'Shop rates'} · Last updated {istTime(validRates.updatedAt)} IST.
+              {validRates.source === 'market' && ' 22K is calculated from the 24K market price by purity.'}
             </p>
           </>
         ) : (

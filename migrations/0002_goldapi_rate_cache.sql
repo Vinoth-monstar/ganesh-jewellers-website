@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS market_rate_cache (id TEXT PRIMARY KEY, gold_22 INTEGER, gold_24 INTEGER, silver INTEGER, updated_at TEXT, fetched_at INTEGER NOT NULL DEFAULT 0, attempt_at INTEGER NOT NULL DEFAULT 0);

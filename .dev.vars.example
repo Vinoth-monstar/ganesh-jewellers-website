@@ -1,15 +1,2 @@
-# Local Cloudflare Workers development. Never commit .dev.vars.
-BETTER_AUTH_SECRET=replace-with-a-random-secret-of-at-least-32-characters
-BETTER_AUTH_URL=http://localhost:3000
-
-# Resend: configure an API key and a verified sender to activate enquiry emails.
-# https://resend.com/docs/api-reference/emails/send-email
-RESEND_API_KEY=
-ENQUIRY_FROM_EMAIL=
-ENQUIRY_TO_EMAIL=contact@ganeshjewellers.com
-ENQUIRY_CC_EMAIL=
-
-# Optional bot protection; configure both values together.
-PUBLIC_HCAPTCHA_SITE_KEY=
-HCAPTCHA_SECRET=
-CAPTCHA_HOSTNAME=
+BETTER_AUTH_SECRET=change-me-to-a-long-random-string
+GOLDAPI_API_KEY=

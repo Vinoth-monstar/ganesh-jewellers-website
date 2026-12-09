@@ -19,9 +19,12 @@ function LaunchNotes() {
           <Link to="/admin/rates" className="underline">
             Daily rates
           </Link>
-          . The website shows an IST timestamp. No invented rates or unapproved
-          market feed are used; until rates are supplied, visitors see the
-          contact fallback.
+          . Shop rates take precedence until updated or removed. When no shop
+          rates are saved, the website can show indicative GoldAPI international
+          market rates in INR, not Mumbai shop quotes. The website shows an IST
+          timestamp and keeps the last available market rates if the feed is
+          unavailable. Configure GOLDAPI_API_KEY in Backend → Secrets; if no
+          valid rates are available, visitors see the contact fallback.
         </p>
       </section>
       <section className="mt-9">
