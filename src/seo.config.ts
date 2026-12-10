@@ -47,7 +47,11 @@ export const seo: SeoConfig = {
       "/admin",
       "/admin/rates",
       "/admin/enquiries",
-      "/login"
+      "/login",
+      "/llms.txt",
+      "/robots.txt",
+      "/sitemap.xml",
+      "/api"
     ],
     "extra": []
   },
