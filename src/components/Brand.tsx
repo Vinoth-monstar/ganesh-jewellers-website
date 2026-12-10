@@ -41,9 +41,9 @@ export function Brand({ footer = false }: { footer?: boolean }) {
       aria-label="Ganesh Jewellers home"
     >
       <img
-        src={`/brand/${footer ? 'ganesh-jewellers-primary-cream-reverse-tm.svg' : 'ganesh-jewellers-horizontal-gold-tm.svg'}`}
+        src={`/brand/${footer ? 'ganesh-jewellers-primary-cream-reverse-tm.svg' : 'ganesh-jewellers-header-elephants-gold-tm.svg'}`}
         alt="Ganesh Jewellers logo"
-        width={footer ? 1194 : 1561}
+        width={footer ? 1194 : 1955}
         height={footer ? 916 : 433}
         className="brand-ganesh"
       />

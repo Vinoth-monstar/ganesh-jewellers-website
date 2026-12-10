@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { isOpeningPeriod } from '@/content/site'
+import { siteFeatures } from '@/content/features'
 import { createFileRoute } from '@tanstack/react-router'
 import { Header } from '@/components/Header'
 import { Hero } from '@/components/Hero'
@@ -15,7 +16,7 @@ import { getRates } from '@/server/rates'
 
 export const Route = createFileRoute('/')({
   loader: async () => ({
-    rates: await getRates(),
+    rates: siteFeatures.showRates ? await getRates() : null,
     showOpening: isOpeningPeriod(),
   }),
   component: Home,
@@ -31,13 +32,16 @@ function Home() {
   }, [])
   return (
     <>
+      {!siteFeatures.showRates && (
+        <span id="rates" className="legacy-rates-anchor" aria-hidden="true" />
+      )}
       <Header showOpening={showOpening} />
       <main id="main-content">
         <Hero />
         <Heritage />
         <Showroom showOpening={showOpening} />
         <Offerings />
-        <Rates rates={data.rates} />
+        {siteFeatures.showRates && <Rates rates={data.rates} />}
         <Contact />
         <Visit />
         <Reviews />

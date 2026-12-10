@@ -4,6 +4,7 @@ import { clearManualRates, getManualRates, saveRates } from '@/server/rates'
 import { useAction } from '@/lib/actions'
 import { ratesInput, formatRate, istTime } from '@/lib/inputs'
 import { validateInput } from '@/lib/monstarx/validation'
+import { siteFeatures } from '@/content/features'
 
 export const Route = createFileRoute('/admin/rates')({
   loader: () => getManualRates(),
@@ -30,7 +31,9 @@ function RateEditor() {
       validate: ({ data }) => validateInput(ratesInput, data),
       onSuccess: () =>
         setNotice(
-          'The shop rates have been saved and are now shown on the website.',
+          siteFeatures.showRates
+            ? 'The shop rates have been saved and are now shown on the website.'
+            : 'The shop rates have been saved. Public rates remain temporarily hidden.',
         ),
     },
   )
@@ -38,7 +41,9 @@ function RateEditor() {
     onSuccess: () => {
       setConfirmClear(false)
       setNotice(
-        'Shop rates have been removed. Visitors will see available GoldAPI market rates instead.',
+        siteFeatures.showRates
+          ? 'Shop rates have been removed. Visitors will see available GoldAPI market rates instead.'
+          : 'Shop rates have been removed. Public rates remain temporarily hidden.',
       )
     },
   })
@@ -48,7 +53,9 @@ function RateEditor() {
       setRecovered(
         result
           ? `Saved shop rates: 22K ${formatRate(result.gold22)}, 24K ${formatRate(result.gold24)}, silver ${formatRate(result.silver)}. Last updated ${istTime(result.updatedAt)} IST.`
-          : 'No shop rates are saved. Available market rates will be shown instead.',
+          : siteFeatures.showRates
+            ? 'No shop rates are saved. Available market rates will be shown instead.'
+            : 'No shop rates are saved. Public rates remain temporarily hidden.',
       ),
   })
   const uncertain = save.uncertain || clear.uncertain
@@ -56,6 +63,13 @@ function RateEditor() {
     <div className="max-w-3xl">
       <p className="eyebrow">Manual rates · INR per gram</p>
       <h1 className="mt-3 font-serif text-5xl">Today's shop rates</h1>
+      {!siteFeatures.showRates && (
+        <p role="status" className="alert mt-5">
+          Public rates are temporarily hidden and provider requests are paused.
+          You can still prepare and save shop rates here for when the section
+          returns.
+        </p>
+      )}
       <p className="body-copy mt-4">
         Shop-approved rates take precedence until an administrator removes or
         updates them. When no shop rates are saved, the website shows available

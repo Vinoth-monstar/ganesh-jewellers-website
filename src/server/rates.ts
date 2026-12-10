@@ -10,6 +10,7 @@ import { z } from 'zod'
 import { hasIndiaRateCalendar, validRates } from '@/lib/rate-policy'
 import { MARKET_CALENDAR_VALID_THROUGH } from '@/content/market-calendar'
 import { readRates } from '@/lib/market-rates.server'
+import { siteFeatures } from '@/content/features'
 
 export const getManualRates = createServerFn({ method: 'GET' }).handler(
   async () => {
@@ -37,6 +38,7 @@ export const getManualRates = createServerFn({ method: 'GET' }).handler(
 )
 
 export const getRates = createServerFn({ method: 'GET' }).handler(async () => {
+  if (!siteFeatures.showRates) return null
   try {
     return await readRates(await getDb(), process.env.GOLDAPI_API_KEY)
   } catch {

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
+import { after, before, test } from 'node:test'
 import { DatabaseSync } from 'node:sqlite'
 import { drizzle } from 'drizzle-orm/sqlite-proxy'
 import * as schema from '../src/db/schema'
@@ -17,8 +17,49 @@ import {
   refreshMarketRates,
 } from '../src/lib/market-rates.server'
 import type { AppDb } from '../src/lib/db'
+import { siteFeatures } from '../src/content/features'
+
+// Exercise the retained rate policy even while the public feature is paused.
+const originalShowRates = siteFeatures.showRates
+before(() => {
+  siteFeatures.showRates = true
+})
+after(() => {
+  siteFeatures.showRates = originalShowRates
+})
 
 const now = Date.parse('2026-12-08T12:00:00+05:30')
+test('hiding rates prevents provider calls and preserves the cache; enabling restores refresh', async () => {
+  const { db, sqlite } = database()
+  const originalFetch = globalThis.fetch
+  const previousShowRates = siteFeatures.showRates
+  const oldTimestamp = now - 5 * 60 * 60 * 1000
+  await seedCache(db, oldTimestamp)
+  let calls = 0
+  globalThis.fetch = async (url) => {
+    calls++
+    return Response.json(quote(String(url).includes('/XAU/') ? 'XAU' : 'XAG'))
+  }
+  try {
+    siteFeatures.showRates = false
+    assert.equal(await refreshMarketRates(db, 'test-key', now), false)
+    assert.equal(await readRates(db, 'test-key', now), null)
+    assert.equal(calls, 0)
+    const cached = await db.select().from(schema.marketRateCache).get()
+    assert.equal(cached?.updatedAt, new Date(oldTimestamp).toISOString())
+    assert.equal(cached?.attemptAt, 0)
+
+    siteFeatures.showRates = true
+    const restored = await readRates(db, 'test-key', now)
+    assert.equal(calls, 2)
+    assert.equal(restored?.gold22, 916667)
+    assert.equal(restored?.updatedAt, new Date(now).toISOString())
+  } finally {
+    siteFeatures.showRates = previousShowRates
+    globalThis.fetch = originalFetch
+    sqlite.close()
+  }
+})
 function database() {
   const sqlite = new DatabaseSync(':memory:')
   sqlite.exec(

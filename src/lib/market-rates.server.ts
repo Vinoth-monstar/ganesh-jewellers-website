@@ -1,6 +1,7 @@
 import { marketRateCache, shopRates } from '@/db/schema'
 import type { AppDb } from './db'
 import { and, eq, isNull, lte } from 'drizzle-orm'
+import { siteFeatures } from '@/content/features'
 import {
   isIndiaRateUpdateWindowOpen,
   RATE_RETRY_MS,
@@ -62,7 +63,12 @@ export async function refreshMarketRates(
   key: string | undefined,
   now = Date.now(),
 ) {
-  if (!key?.trim() || !isIndiaRateUpdateWindowOpen(now)) return false
+  if (
+    !siteFeatures.showRates ||
+    !key?.trim() ||
+    !isIndiaRateUpdateWindowOpen(now)
+  )
+    return false
   // Manual shop rates win, and pausing unused feed calls preserves the provider quota.
   const manual = await db
     .select()
@@ -154,6 +160,7 @@ export async function readRates(
   key: string | undefined,
   now = Date.now(),
 ): Promise<PublicRates | null> {
+  if (!siteFeatures.showRates) return null
   await refreshMarketRates(db, key, now)
   const manual = await db
     .select()

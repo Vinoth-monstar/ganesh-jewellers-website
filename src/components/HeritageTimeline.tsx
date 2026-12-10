@@ -77,7 +77,7 @@ export function HeritageTimeline() {
           <div>
             <SectionLabel>Since 1953</SectionLabel>
             <h2 id="timeline-title" className="mt-5 font-serif">
-              From a temple in Dharavi to 90 Feet Road
+              Journey from a Temple to a Jewellery Showroom
             </h2>
             <p className="journey-intro">
               Seventy-three years, three generations, one family name.

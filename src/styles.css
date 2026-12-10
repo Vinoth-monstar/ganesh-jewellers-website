@@ -1781,3 +1781,43 @@ footer h2 {
     font-size: 20px;
   }
 }
+
+/* Brief 2: supplied horizontal elephant logo and a page-top target for old rate links. */
+.legacy-rates-anchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.site-header .min-h-23 {
+  min-height: 96px;
+}
+.brand-header .brand-ganesh {
+  height: 68px;
+}
+@media (max-width: 767px) {
+  .site-header .min-h-23 {
+    min-height: 76px;
+    column-gap: 8px;
+  }
+  .brand-header {
+    gap: 7px;
+  }
+  .brand-header .brand-ganesh {
+    height: 42px;
+  }
+  .brand-header .brand-gbv {
+    height: 44px;
+  }
+  .brand-header .brand-divider {
+    height: 36px;
+  }
+}
+@media (max-width: 339px) {
+  .brand-header .brand-gbv,
+  .brand-header .brand-divider {
+    display: none;
+  }
+}

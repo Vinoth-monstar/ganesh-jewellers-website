@@ -1,3 +1,5 @@
+import { siteFeatures } from './features'
+
 export const shop = {
   name: 'Ganesh Jewellers',
   phone: '+91 84529 56123',
@@ -41,7 +43,7 @@ export const navLinks = [
   { id: 'rates', label: "Today's rate" },
   { id: 'contact', label: 'Contact' },
   { id: 'visit', label: 'Visit us' },
-]
+].filter((link) => siteFeatures.showRates || link.id !== 'rates')
 export const storyParagraphs = [
   'Our story starts with A. Balasubramanian Achary. He came from a family of goldsmiths in Tamil Nadu, the Ashari community, and around 1953 he came to Mumbai to make a living. He brought his toolbox and not much else.',
   'He set up as an independent karigar at a Ganesh temple in Dharavi, making jewellery for the families who came to him there. Because it all began at the temple, he called the business Ganesh Jewellers.',

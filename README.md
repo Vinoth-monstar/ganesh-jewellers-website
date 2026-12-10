@@ -74,7 +74,7 @@ The journey progressively adds scroll reveals, a gold progress line, gentle illu
 
 ## 10 December visual feedback
 
-The supplied 10 December trademark SVGs are copied unchanged into `public/brand/` with their original `-tm.svg` names. The header uses the horizontal Ganesh Jewellers logo and GBV gold icon; the GBV seal is at least 56 px tall on mobile. The footer keeps the cream Ganesh Jewellers logo and uses the gold GBV seal, as do the family quote and third-generation milestone. The founder emblem also uses its supplied trademark version. The G favicon is unchanged.
+The supplied 10 December trademark SVGs are copied unchanged into `public/brand/` with their original `-tm.svg` names. The header uses the horizontal Ganesh Jewellers elephant logo and GBV gold icon, at the sizes specified in brief 2 below. The footer keeps the cream stacked Ganesh Jewellers logo and uses the gold GBV seal, as do the family quote and third-generation milestone. The founder emblem also uses its supplied trademark version. The G favicon is unchanged.
 
 The hero eyebrow reads “Since 1953”. The second timeline milestone uses plain Source Serif 4 “Ganesh Jewellers” lettering with a thin signboard frame; no modern logo, GBV or trademark appears in that illustration. The compact timeline, approved milestone text and full family quote are preserved.
 
@@ -90,7 +90,15 @@ The contact copy names multiple types of jewellery and provides three numbered r
 
 Keep this repository public while it hosts the artwork. To replace an image, commit and push the binary files first, then update `imageRevision` in `src/content/images.ts` to that commit and sync the code. Verify the image URLs return actual image data and load in the browser; an HTTP 200 containing an HTML fallback is not sufficient. The files in `public/images/` remain the source copies for exports and other hosts. The managed preview updates after Sync now; updating the published site also requires publishing again.
 
-### Rate refresh and deployment
+## 10 December brief 2
+
+The header uses the supplied `ganesh-jewellers-header-elephants-gold-tm.svg`, unchanged: 68 px tall on desktop and 42 px on mobile. The header GBV seal is 44 px on mobile, per this newer direction; below 340 px the header seal and divider are hidden while the elephant logo keeps its full size. The footer retains its stacked logo. The history heading is “Journey from a Temple to a Jewellery Showroom”; its eyebrow, subline, milestones and animation are preserved. Existing meta descriptions and Open Graph wording do not use the superseded heading.
+
+Public prices are temporarily paused with **one switch**, `siteFeatures.showRates: false` in `src/content/features.ts`. The homepage does not load or mount the rates component, and the shared navigation removes its link from the desktop header, mobile menu and footer. The public rate server function returns before reading the database; scheduled refreshes and the underlying market reader/refresher also exit before database access or provider requests. Saved shop rates and cached quotes are retained. Private staff tools remain available and explain that public rates are hidden.
+
+To restore the feature, set `showRates` to `true`, rebuild/sync and publish. The section, all three navigation placements, browser checks and scheduled refreshes return together using the existing four-hour/India-session policy. There is no automatic date-based reactivation. While disabled, old `/#rates` URLs target an invisible marker at the top of the page, including without JavaScript; they do not reveal a price panel or create an error.
+
+### Rate refresh and deployment (when enabled)
 
 Apply all migrations, including `0003_market_rate_change.sql`, before starting or deploying the new code. The Worker entry `src/worker.ts` serves the app and handles Cloudflare scheduled events. Every page load checks the shared database cache on the server. A missing or invalid quote, or one at least four hours old by its actual provider timestamp, is eligible for refresh only during the India update window. Quotes under four hours old never trigger GoldAPI requests. `fetchedAt` records accepted fetch time and `attemptAt` records the last refresh attempt; neither changes the displayed quote timestamp.
 
