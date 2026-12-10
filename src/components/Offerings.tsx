@@ -7,6 +7,7 @@ import {
 } from 'lucide-react'
 import { SectionLabel } from './Brand'
 import { JewelleryIcon } from './JewelleryIcon'
+import { LotusCoins, SareeBorder } from './DecorativePatterns'
 import {
   designMessage,
   golden9Message,
@@ -62,6 +63,8 @@ export function Offerings() {
           })}
         </div>
         <aside className="golden9-band" aria-labelledby="golden9-title">
+          <SareeBorder />
+          <SareeBorder bottom />
           <div>
             <p className="golden9-pill">Coming New Year 2027</p>
             <h3
@@ -79,17 +82,20 @@ export function Offerings() {
               Plan details are being finalised and may change.
             </p>
           </div>
-          <a
-            href={whatsappUrl(golden9Message)}
-            target="_blank"
-            rel="noreferrer"
-            className="btn btn-cream shrink-0"
-            onClick={() => track('whatsapp_click', 'golden9')}
-          >
-            <MessageCircle size={16} />
-            Tell me when it opens
-            <ArrowUpRight size={15} />
-          </a>
+          <div className="golden9-action">
+            <LotusCoins />
+            <a
+              href={whatsappUrl(golden9Message)}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-cream shrink-0"
+              onClick={() => track('whatsapp_click', 'golden9')}
+            >
+              <MessageCircle size={16} />
+              Tell me when it opens
+              <ArrowUpRight size={15} />
+            </a>
+          </div>
         </aside>
         <p className="mx-auto mt-8 max-w-4xl text-center text-xs leading-7 text-deep/70">
           Necklaces · Bangles · Earrings · Pendants · Rings · Thali and wedding

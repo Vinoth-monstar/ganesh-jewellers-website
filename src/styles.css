@@ -1009,7 +1009,7 @@ h3 {
   }
   .mobile-contact-bar {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     position: fixed;
     inset: auto 0 0;
     z-index: 50;
@@ -1109,12 +1109,6 @@ h3 {
   *::after {
     animation: none !important;
     transition: none !important;
-  }
-}
-
-@media (max-width: 639px) {
-  .site-header .header-whatsapp {
-    display: none;
   }
 }
 
@@ -1372,11 +1366,11 @@ footer h2 {
   }
   .brand-header .brand-gbv {
     display: block;
-    height: 38px;
+    height: 56px;
   }
   .brand-header .brand-divider {
     display: block;
-    height: 32px;
+    height: 40px;
   }
   .brand-map,
   .brand-map iframe {
@@ -1413,6 +1407,310 @@ footer h2 {
   .rates-board-top {
     align-items: flex-start;
     flex-direction: column;
+  }
+}
+
+/* 10 December feedback: one persistent WhatsApp action and restrained ornament. */
+.floating-whatsapp {
+  position: fixed;
+  right: 28px;
+  bottom: calc(112px + env(safe-area-inset-bottom, 0px));
+  z-index: 45;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 2px solid var(--color-gold);
+  border-radius: 50%;
+  background: var(--color-maroon);
+  color: var(--color-cream);
+  box-shadow: 0 5px 22px #3f0c1430;
+  transition:
+    background 180ms,
+    box-shadow 180ms;
+}
+.floating-whatsapp:hover,
+.floating-whatsapp:focus-visible {
+  background: var(--color-deep);
+  box-shadow: 0 5px 26px #3f0c1450;
+}
+.floating-whatsapp-label {
+  position: absolute;
+  right: calc(100% + 12px);
+  padding: 10px 16px;
+  border: 1px solid var(--color-gold);
+  background: var(--color-cream);
+  color: var(--color-deep);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(8px);
+  pointer-events: none;
+  transition:
+    opacity 180ms,
+    transform 180ms;
+}
+.floating-whatsapp:hover .floating-whatsapp-label,
+.floating-whatsapp:focus-visible .floating-whatsapp-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+.journey-name-sign {
+  display: grid;
+  place-content: center;
+  width: 100%;
+  max-width: 172px;
+  min-height: 76px;
+  padding: 10px 8px;
+  border: 1px solid #d8ae5e80;
+  color: var(--color-gold);
+  font-family: var(--font-serif);
+  font-size: clamp(18px, 1.7vw, 24px);
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+}
+.golden9-band {
+  position: relative;
+  isolation: isolate;
+  padding-block: 48px;
+}
+.saree-border {
+  position: absolute;
+  inset: 6px 6px auto;
+  width: calc(100% - 12px);
+  color: var(--color-gold);
+  opacity: 0.65;
+  pointer-events: none;
+}
+.saree-border.is-bottom {
+  inset: auto 6px 6px;
+  transform: scaleY(-1);
+}
+.golden9-action {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 20px;
+}
+.lotus-coins {
+  flex-shrink: 0;
+  width: 90px;
+  height: 90px;
+  color: var(--color-gold);
+}
+.family-message {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.family-message > img,
+.family-message-copy {
+  position: relative;
+  min-width: 0;
+  z-index: 1;
+}
+.family-message > img {
+  margin-top: 16px;
+}
+.family-arch {
+  position: absolute;
+  inset: 14px;
+  width: calc(100% - 28px);
+  height: calc(100% - 28px);
+  color: var(--color-gold);
+  opacity: 0.35;
+  pointer-events: none;
+}
+.family-kolam {
+  position: absolute;
+  right: -28px;
+  bottom: -32px;
+  width: 144px;
+  height: 144px;
+  color: var(--color-gold);
+  opacity: 0.1;
+  pointer-events: none;
+}
+.family-signoff {
+  margin-top: 28px;
+  padding-right: 100px;
+  padding-bottom: 40px;
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: 0.025em;
+}
+.contact-options {
+  min-width: 0;
+  align-self: start;
+}
+.contact-methods {
+  margin-top: 28px;
+  list-style: none;
+}
+.contact-method {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 14px;
+  padding: 20px;
+  border-bottom: 1px solid #b88a3e55;
+}
+.contact-method.is-form {
+  margin-bottom: 4px;
+  border: 1px solid #b88a3e80;
+  background: var(--color-cream);
+}
+.contact-method-number {
+  color: #966b27;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.contact-method h3 {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.contact-method p {
+  margin-top: 5px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.contact-method .btn {
+  margin-top: 12px;
+}
+.contact-form-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.contact-phone-links a {
+  display: inline-block;
+  white-space: nowrap;
+}
+.contact-phone-links a:hover,
+.contact-email a:hover {
+  text-decoration: underline;
+}
+.contact-email {
+  margin-top: 22px;
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.contact-email a {
+  text-underline-offset: 4px;
+}
+.form-link-mobile {
+  display: none;
+}
+.enquiry-panel {
+  scroll-margin-top: 116px;
+}
+.footer-skyline {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 24px;
+  margin-top: 40px;
+}
+.site-footer address,
+.footer-hours,
+.footer-contacts {
+  font-size: 17px;
+  line-height: 1.6;
+}
+.footer-temple {
+  display: block;
+  width: auto;
+  max-width: 30%;
+  height: 115px;
+  object-fit: contain;
+  object-position: bottom;
+  opacity: 0.12;
+}
+.footer-temple.is-centre {
+  max-width: 40%;
+  height: 160px;
+  opacity: 0.2;
+}
+@media (min-width: 1024px) {
+  .contact-options.can-stick {
+    position: sticky;
+    top: 116px;
+  }
+}
+@media (max-width: 1023px) {
+  .form-link-desktop {
+    display: none;
+  }
+  .form-link-mobile {
+    display: inline;
+  }
+}
+@media (max-width: 767px) {
+  body {
+    padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+  }
+  .floating-whatsapp {
+    right: 24px;
+    bottom: calc(132px + env(safe-area-inset-bottom, 0px));
+    width: 56px;
+    height: 56px;
+  }
+  .floating-whatsapp-label {
+    display: none;
+  }
+  .golden9-band {
+    padding-block: 40px;
+  }
+  .golden9-action {
+    width: 100%;
+    gap: 16px;
+  }
+  .lotus-coins {
+    width: 64px;
+    height: 72px;
+  }
+  .golden9-action .btn {
+    flex: 1;
+    width: auto;
+  }
+  .contact-method {
+    padding: 18px 14px;
+    gap: 10px;
+  }
+  .contact-method h3,
+  .contact-method p,
+  .contact-email {
+    font-size: 16px;
+  }
+  .footer-temple.is-side {
+    display: none;
+  }
+  .site-footer address,
+  .footer-hours,
+  .footer-contacts {
+    font-size: 16px;
+  }
+  .footer-temple.is-centre {
+    max-width: 100%;
+    height: 100px;
+  }
+}
+@media (max-width: 639px) {
+  .journey-name-sign {
+    min-height: 64px;
+    padding: 8px 3px;
+    font-size: 17px;
   }
 }
 

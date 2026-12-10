@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
-import { Menu, X, MessageCircle, Phone, ArrowUpRight } from 'lucide-react'
+import { Menu, X, Phone } from 'lucide-react'
 import { Brand } from './Brand'
-import { shop, navLinks, whatsappUrl } from '@/content/site'
+import { FloatingWhatsApp } from './FloatingWhatsApp'
+import { shop, navLinks } from '@/content/site'
 import { track } from '@/lib/tracking'
 export function Header({ showOpening }: { showOpening: boolean }) {
   const [open, setOpen] = useState(false)
@@ -38,29 +39,16 @@ export function Header({ showOpening }: { showOpening: boolean }) {
               </Link>
             ))}
           </nav>
-          <div className="flex items-center gap-3">
-            <a
-              href={whatsappUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => track('whatsapp_click', 'header')}
-              className="btn btn-cream header-whatsapp px-5"
-            >
-              <MessageCircle size={16} />
-              WhatsApp us
-              <ArrowUpRight size={15} />
-            </a>
-            <button
-              type="button"
-              className="grid size-11 place-items-center border border-cream/30 bg-maroon text-cream xl:hidden"
-              aria-label={open ? 'Close menu' : 'Open menu'}
-              aria-expanded={open}
-              aria-controls="mobile-navigation"
-              onClick={() => setOpen(!open)}
-            >
-              {open ? <X /> : <Menu />}
-            </button>
-          </div>
+          <button
+            type="button"
+            className="grid size-11 place-items-center border border-cream/30 bg-maroon text-cream xl:hidden"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X /> : <Menu />}
+          </button>
         </div>
         {open && (
           <nav
@@ -82,37 +70,20 @@ export function Header({ showOpening }: { showOpening: boolean }) {
                 {label}
               </Link>
             ))}
-            <a
-              href={whatsappUrl()}
-              className="btn btn-cream mt-3"
-              onClick={() => track('whatsapp_click', 'mobile-menu')}
-            >
-              WhatsApp us
-              <ArrowUpRight size={16} />
-            </a>
           </nav>
         )}
       </header>
       <div className="mobile-contact-bar">
-        <a
-          href={whatsappUrl()}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => track('whatsapp_click', 'bottom-bar')}
-          className="flex min-h-15 items-center justify-center gap-2 bg-cream text-deep"
-        >
-          <MessageCircle size={19} />
-          WhatsApp
-        </a>
         <a
           href={shop.tel}
           onClick={() => track('call_click', 'bottom-bar')}
           className="flex min-h-15 items-center justify-center gap-2 bg-maroon text-cream"
         >
           <Phone size={18} />
-          Call
+          Call the showroom
         </a>
       </div>
+      <FloatingWhatsApp />
     </>
   )
 }

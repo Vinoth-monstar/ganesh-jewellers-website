@@ -72,9 +72,21 @@ The six approved heritage milestones are rendered by `HeritageTimeline.tsx` as a
 
 The journey progressively adds scroll reveals, a gold progress line, gentle illustration movement and small glints. Visitors can pause the decorative animation. Continuous motion pauses when the section leaves the viewport or the tab is hidden; reduced-motion preferences disable enhancement and all content remains visible. Content is also visible without JavaScript or IntersectionObserver support. No animation library is required.
 
+## 10 December visual feedback
+
+The supplied 10 December trademark SVGs are copied unchanged into `public/brand/` with their original `-tm.svg` names. The header uses the horizontal Ganesh Jewellers logo and GBV gold icon; the GBV seal is at least 56 px tall on mobile. The footer keeps the cream Ganesh Jewellers logo and uses the gold GBV seal, as do the family quote and third-generation milestone. The founder emblem also uses its supplied trademark version. The G favicon is unchanged.
+
+The hero eyebrow reads “Since 1953”. The second timeline milestone uses plain Source Serif 4 “Ganesh Jewellers” lettering with a thin signboard frame; no modern logo, GBV or trademark appears in that illustration. The compact timeline, approved milestone text and full family quote are preserved.
+
+One fixed WhatsApp button replaces the header button and the WhatsApp half of the mobile contact bar; the mobile bar is now Call only. It uses the WhatsApp glyph from [Simple Icons](https://github.com/simple-icons/simple-icons/blob/develop/icons/whatsapp.svg) (CC0), maroon, cream and a gold ring. It is 64 px on desktop and 56 px on mobile, with room below for the Call bar and MonstarX badge. The hover label also appears on keyboard focus. No repeating pulse is added.
+
+The contact copy names multiple types of jewellery and provides three numbered routes: the highlighted enquiry form, WhatsApp and calling either showroom number. The form shortcut scrolls to the panel and focuses the name field, or the panel if the form is temporarily disabled. The left column sticks below the header on desktop when it fits the viewport; shorter viewports retain normal scrolling so no contact information becomes trapped offscreen. Initial enquiry preparation waits until its action hook is ready, including after development remounts.
+
+`DecorativePatterns.tsx` draws the Golden 9 saree borders and lotus coins, and the family quote’s faint temple arch and cropped kolam, as decorative SVGs. The supplied transparent gold temple PNG appears above the footer copyright rule: three temples on desktop, one on mobile. The service grid and category line gain no new decoration. The rate policy remains the later-approved four-hour cache with India update hours, rather than the older 15-minute provider-fetch request repeated in the PDF.
+
 ### Images after a MonstarX GitHub sync
 
-[MonstarX skips binary files during GitHub sync](https://docs.monstarx.com/integrations/github/), so a local `/images/*.webp` reference can work on localhost but point at a missing file in the managed preview. The hero (both responsive sizes), customer illustration and four history scenes use public HTTPS image URLs defined in `src/content/images.ts`. These URLs serve the original WebP files from this public GitHub repository, pinned to the commit containing the approved artwork. SVG logos remain local text assets and sync normally.
+[MonstarX skips binary files during GitHub sync](https://docs.monstarx.com/integrations/github/), so a local `/images/*.webp` reference can work on localhost but point at a missing file in the managed preview. The hero (both responsive sizes), customer illustration, four history scenes and footer temple PNG use public HTTPS image URLs defined in `src/content/images.ts`. These URLs serve the original image files from this public GitHub repository, pinned to the commit containing the approved artwork. SVG logos remain local text assets and sync normally.
 
 Keep this repository public while it hosts the artwork. To replace an image, commit and push the binary files first, then update `imageRevision` in `src/content/images.ts` to that commit and sync the code. Verify the image URLs return actual image data and load in the browser; an HTTP 200 containing an HTML fallback is not sufficient. The files in `public/images/` remain the source copies for exports and other hosts. The managed preview updates after Sync now; updating the published site also requires publishing again.
 

@@ -9,6 +9,7 @@ import {
 } from '@/content/site'
 import { SectionLabel, JewelleryMotif } from './Brand'
 import { HeritageTimeline } from './HeritageTimeline'
+import { FamilyArch, Kolam } from './DecorativePatterns'
 
 // Retained for use once the family supplies and enables its approved group photograph.
 function FamilyHotspots() {
@@ -74,7 +75,7 @@ export function Heritage() {
           <div className="relative founder-wrap">
             <div className="founder-card">
               <img
-                src="/brand/emblem-gold.svg"
+                src="/brand/ganesh-jewellers-emblem-gold-tm.svg"
                 alt=""
                 width={220}
                 height={131}
@@ -171,13 +172,15 @@ export function Heritage() {
           </div>
           {familyPhoto.enabled && familyPhoto.src && <FamilyHotspots />}
           <div className="family-message">
+            <FamilyArch />
+            <Kolam />
             <img
-              src="/brand/gbv-icon-gold.svg"
+              src="/brand/gbv-jewels-icon-gold-tm.svg"
               alt="GBV Jewels logo"
               width={110}
               height={116}
             />
-            <div>
+            <div className="family-message-copy">
               <p className="eyebrow mb-6">A word from the family</p>
               <blockquote className="space-y-4 font-serif text-2xl leading-relaxed">
                 {familyMessage.map((p, i) => (
@@ -188,7 +191,7 @@ export function Heritage() {
                   </p>
                 ))}
               </blockquote>
-              <p className="mt-7 text-sm tracking-wide">The Achary family</p>
+              <p className="family-signoff">The Achary family</p>
             </div>
           </div>
         </div>

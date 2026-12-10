@@ -41,18 +41,18 @@ export function Brand({ footer = false }: { footer?: boolean }) {
       aria-label="Ganesh Jewellers home"
     >
       <img
-        src={`/brand/${footer ? 'footer-ganesh-jewellers-cream.svg' : 'header-ganesh-jewellers-gold.svg'}`}
+        src={`/brand/${footer ? 'ganesh-jewellers-primary-cream-reverse-tm.svg' : 'ganesh-jewellers-horizontal-gold-tm.svg'}`}
         alt="Ganesh Jewellers logo"
-        width={footer ? 140 : 153}
-        height={footer ? 107 : 52}
+        width={footer ? 1194 : 1561}
+        height={footer ? 916 : 433}
         className="brand-ganesh"
       />
       <span className="brand-divider" aria-hidden="true" />
       <img
-        src={`/brand/${footer ? 'footer-gbv-jewels-cream.svg' : 'header-gbv-icon-gold.svg'}`}
+        src="/brand/gbv-jewels-icon-gold-tm.svg"
         alt="GBV Jewels logo"
-        width={footer ? 90 : 50}
-        height={footer ? 89 : 52}
+        width={footer ? 90 : 61}
+        height={footer ? 95 : 64}
         className="brand-gbv"
       />
     </Link>

@@ -9,10 +9,11 @@ import {
 import { Brand } from './Brand'
 import { navLinks, shop, whatsappUrl } from '@/content/site'
 import { track } from '@/lib/tracking'
+import { siteImages } from '@/content/images'
 
 export function Footer() {
   return (
-    <footer className="border-t border-gold/40 bg-deep pb-9 pt-16 text-cream">
+    <footer className="site-footer border-t border-gold/40 bg-deep pb-9 pt-16 text-cream">
       <div className="page-width">
         <div className="grid gap-12 md:grid-cols-[1.15fr_1fr_.6fr] lg:gap-20">
           <div>
@@ -43,10 +44,10 @@ export function Footer() {
               <br />
               {shop.landmark}
             </address>
-            <p className="mt-5 text-xs leading-6 text-cream/85">
+            <p className="footer-hours mt-5 text-xs leading-6 text-cream/85">
               Open {shop.hours} · Closed on Mondays
             </p>
-            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-sm">
+            <div className="footer-contacts mt-5 flex flex-wrap gap-x-5 gap-y-3 text-sm">
               <a
                 href={shop.tel}
                 className="inline-flex items-center gap-2 text-cream"
@@ -125,7 +126,21 @@ export function Footer() {
             )}
           </div>
         </div>
-        <div className="mt-12 flex flex-wrap items-start justify-between gap-4 border-t border-gold/25 pt-7 text-xs leading-6 text-cream/70">
+        <div className="footer-skyline" aria-hidden="true">
+          {['side', 'centre', 'side'].map((position, index) => (
+            <img
+              key={index}
+              className={`footer-temple is-${position}`}
+              src={siteImages.footerTemple}
+              width={760}
+              height={350}
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+          ))}
+        </div>
+        <div className="mt-6 flex flex-wrap items-start justify-between gap-4 border-t border-gold/25 pt-7 text-xs leading-6 text-cream/70">
           <p>
             © 2026 Ganesh Jewellers.
             <br />

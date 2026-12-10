@@ -10,9 +10,7 @@ export function Hero() {
       <section className="hero" aria-labelledby="hero-title">
         <div className="page-width hero-layout">
           <div className="hero-content">
-            <p className="hero-eyebrow">
-              Dharavi, Mumbai <span aria-hidden="true">·</span> Since 1953
-            </p>
+            <p className="hero-eyebrow">Since 1953</p>
             {shop.approvedTamil && <p lang="ta">{shop.approvedTamil.name}</p>}
             <h1 id="hero-title" className="hero-title">
               Your trusted South Indian<em>{'\u00a0'}family jeweller</em>

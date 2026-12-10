@@ -119,11 +119,9 @@ export function HeritageTimeline() {
               const brand =
                 milestone.id === 'name' || milestone.id === 'trademark'
               const src =
-                milestone.id === 'name'
-                  ? '/brand/header-ganesh-jewellers-gold.svg'
-                  : milestone.id === 'trademark'
-                    ? '/brand/gbv-icon-gold.svg'
-                    : heritageImageUrl(milestone.id)
+                milestone.id === 'trademark'
+                  ? '/brand/gbv-jewels-icon-gold-tm.svg'
+                  : heritageImageUrl(milestone.id)
               return (
                 <li
                   key={milestone.id}
@@ -135,16 +133,24 @@ export function HeritageTimeline() {
                     className={`journey-illustration ${brand ? 'is-brand' : ''}`}
                     aria-hidden="true"
                   >
-                    <img
-                      className="journey-art-image"
-                      src={src}
-                      alt=""
-                      width={768}
-                      height={512}
-                      loading="lazy"
-                      decoding="async"
-                      style={{ animationDelay: `-${index * 1.1}s` }}
-                    />
+                    {milestone.id === 'name' ? (
+                      <span className="journey-name-sign">
+                        Ganesh
+                        <br />
+                        Jewellers
+                      </span>
+                    ) : (
+                      <img
+                        className="journey-art-image"
+                        src={src}
+                        alt=""
+                        width={768}
+                        height={512}
+                        loading="lazy"
+                        decoding="async"
+                        style={{ animationDelay: `-${index * 1.1}s` }}
+                      />
+                    )}
                   </div>
                   <div className="journey-copy">
                     <p className="journey-marker">{milestone.marker}</p>

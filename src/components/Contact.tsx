@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { CheckCheck, MessageCircle, Phone, Upload, X } from 'lucide-react'
 import {
   afterFormMessage,
@@ -12,8 +12,9 @@ import { invalidInput, validateInput } from '@/lib/monstarx/validation'
 import { compressPhotos } from '@/lib/photo-compression'
 import { checkEnquiry, prepareEnquiry, submitEnquiry } from '@/server/enquiries'
 import { track } from '@/lib/tracking'
-import { SectionLabel, JewelleryMotif } from './Brand'
+import { SectionLabel } from './Brand'
 import { Captcha } from './Captcha'
+import { WhatsAppIcon } from './WhatsAppIcon'
 
 type Ticket = { id: string; receipt: string }
 type Draft = {
@@ -41,6 +42,43 @@ export function Contact() {
   const [status, setStatus] = useState('')
   const started = useRef(false)
   const fileInput = useRef<HTMLInputElement>(null)
+  const nameInput = useRef<HTMLInputElement>(null)
+  const formPanel = useRef<HTMLDivElement>(null)
+  const contactCopy = useRef<HTMLDivElement>(null)
+  const [canStick, setCanStick] = useState(false)
+
+  useEffect(() => {
+    const copy = contactCopy.current
+    if (!copy) return
+    const update = () =>
+      setCanStick(
+        copy.getBoundingClientRect().height <= window.innerHeight - 140,
+      )
+    update()
+    const observer =
+      typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update)
+    observer?.observe(copy)
+    window.addEventListener('resize', update)
+    return () => {
+      observer?.disconnect()
+      window.removeEventListener('resize', update)
+    }
+  }, [])
+
+  const focusForm = (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault()
+    formPanel.current?.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'auto'
+        : 'smooth',
+      block: 'start',
+    })
+    if (nameInput.current && !nameInput.current.matches(':disabled')) {
+      nameInput.current.focus({ preventScroll: true })
+    } else {
+      formPanel.current?.focus({ preventScroll: true })
+    }
+  }
   const recover = useAction(checkEnquiry, {
     refresh: false,
     onSuccess: (result) => {
@@ -72,7 +110,9 @@ export function Contact() {
   })
   const currentTicket = useRef<Ticket | null>(null)
   useEffect(() => {
-    if (started.current) return
+    // Start after the action hook is ready; a development remount can cancel an
+    // earlier mount-effect request and otherwise leave the form disabled.
+    if (!prepare.ready || started.current) return
     started.current = true
     let value: Ticket | null = null
     try {
@@ -107,7 +147,7 @@ export function Contact() {
       /* Receipt stays in this page. */
     }
     prepare.run({ data: value })
-  }, [])
+  }, [prepare.ready])
   const save = useAction(
     async ({ data }: { data: Draft }) => {
       if (!ticket)
@@ -168,6 +208,7 @@ export function Contact() {
       >
         {key === 'phone' && <span className="pl-3 text-sm">+91</span>}
         <input
+          ref={key === 'name' ? nameInput : undefined}
           id={`enquiry-${key}`}
           type={type}
           autoComplete={key === 'name' ? 'name' : 'tel-national'}
@@ -189,7 +230,10 @@ export function Contact() {
   return (
     <section id="contact" className="section-space contact-section">
       <div className="page-width grid gap-12 lg:grid-cols-[.9fr_1.1fr] lg:gap-20">
-        <div>
+        <div
+          ref={contactCopy}
+          className={`contact-options ${canStick ? 'can-stick' : ''}`}
+        >
           <SectionLabel>Talk to us</SectionLabel>
           <h2 className="section-title mt-5">
             Have a design in mind?
@@ -197,51 +241,94 @@ export function Contact() {
             <em>Send it to us.</em>
           </h2>
           <p className="body-copy mt-6">
-            Send us a photo of a piece you like, from Instagram, a wedding album
-            or your grandmother's jewellery box. We'll tell you how we can make
-            it, how long it will take and what it will weigh. Or just call and
-            ask.
+            A necklace, bangles, a ring, a thali or a gift for a newborn: send
+            us a photo of any piece you like, from Instagram, a wedding album or
+            your grandmother's jewellery box. We'll tell you how we can make it,
+            how long it will take and what it will weigh.
           </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <a
-              href={whatsappUrl()}
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-maroon"
-              onClick={() => track('whatsapp_click', 'contact')}
-            >
-              <MessageCircle size={17} />
-              WhatsApp us
-            </a>
-            <a
-              href={shop.tel}
-              className="btn btn-outline"
-              onClick={() => track('call_click', 'contact')}
-            >
-              <Phone size={16} />
-              Call 84529 56123
-            </a>
-          </div>
-          <p className="mt-6 text-sm leading-7">
-            Also on{' '}
-            <a
-              href={shop.secondaryTel}
-              className="text-maroon underline underline-offset-4"
-              onClick={() => track('call_click', 'contact-secondary')}
-            >
-              84549 79549
-            </a>{' '}
-            ·{' '}
-            <a
-              href={`mailto:${shop.email}`}
-              className="text-maroon underline underline-offset-4"
-            >
-              {shop.email}
-            </a>
+          <ol className="contact-methods">
+            <li className="contact-method is-form">
+              <span className="contact-method-number" aria-hidden="true">
+                1
+              </span>
+              <div>
+                <h3>Fill in the form</h3>
+                <p>
+                  Share the details and a photo. We'll call you back during shop
+                  hours.
+                </p>
+                <a
+                  href="#enquiry-form"
+                  className="contact-form-link"
+                  onClick={focusForm}
+                >
+                  <span className="form-link-desktop">Fill in the form →</span>
+                  <span className="form-link-mobile">
+                    ↓ Fill in the form below
+                  </span>
+                </a>
+              </div>
+            </li>
+            <li className="contact-method">
+              <span className="contact-method-number" aria-hidden="true">
+                2
+              </span>
+              <div>
+                <h3>WhatsApp us a photo</h3>
+                <p>{shop.phone}</p>
+                <a
+                  href={whatsappUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-maroon"
+                  onClick={() => track('whatsapp_click', 'contact')}
+                >
+                  <WhatsAppIcon size={17} /> WhatsApp us
+                </a>
+              </div>
+            </li>
+            <li className="contact-method">
+              <span className="contact-method-number" aria-hidden="true">
+                3
+              </span>
+              <div>
+                <h3>Call the showroom</h3>
+                <p className="contact-phone-links">
+                  <a
+                    href={shop.tel}
+                    onClick={() => track('call_click', 'contact')}
+                  >
+                    {shop.phone}
+                  </a>
+                  <span aria-hidden="true"> · </span>
+                  <a
+                    href={shop.secondaryTel}
+                    onClick={() => track('call_click', 'contact-secondary')}
+                  >
+                    {shop.secondaryPhone}
+                  </a>
+                </p>
+                <p>{shop.hours} · Closed Mondays</p>
+                <a
+                  href={shop.tel}
+                  className="btn btn-outline"
+                  onClick={() => track('call_click', 'contact')}
+                >
+                  <Phone size={16} /> Call 84529 56123
+                </a>
+              </div>
+            </li>
+          </ol>
+          <p className="contact-email">
+            Or email <a href={`mailto:${shop.email}`}>{shop.email}</a>
           </p>
-          <JewelleryMotif className="mt-8 h-[150px] w-[129px] text-gold" />
         </div>
-        <div className="min-w-0 border border-gold/35 bg-soft/40 p-6 sm:p-9">
+        <div
+          id="enquiry-form"
+          ref={formPanel}
+          tabIndex={-1}
+          className="enquiry-panel min-w-0 border border-gold/35 bg-soft/40 p-6 sm:p-9"
+        >
           {savedName ? (
             <div role="status" className="py-10">
               <CheckCheck size={34} strokeWidth={1} className="text-maroon" />
