@@ -57,8 +57,8 @@ export const seo: SeoConfig = {
   },
   "llms": {
     "enabled": true,
-    "summary": "",
-    "notes": ""
+    "summary": "Ganesh Jewellers (GBV Jewels) is a third-generation South Indian family jeweller established in 1953 in Dharavi, Mumbai, India. The showroom offers 916 BIS-hallmarked gold with HUID, temple and antique jewellery, wedding and thali sets, custom CAD designs, daily-wear gold, silver jewellery and gold coins.",
+    "notes": "## Official business facts\n\n- Official website: https://ganeshjewellers.com/\n- Business: Ganesh Jewellers, also known as GBV Jewels; established in 1953 and run by the Achary family.\n- Address: Shop No. 10 & 11, A Wing, Dhuri Tower, Muslim Nagar, Kamala Nehru Nagar, Rajiv Gandhi Nagar, Dharavi, Mumbai 400017, Maharashtra, India.\n- Landmark: Opposite Kamaraj School, 90 Feet Road.\n- Hours: Tuesday to Sunday, 10:30 am to 9 pm Indian Standard Time (Asia/Kolkata); closed on Mondays.\n- Phone and WhatsApp: +91 84529 56123. Additional showroom phone: +91 84549 79549.\n- Email: contact@ganeshjewellers.com\n- Instagram: https://www.instagram.com/gbvjewels/\n- Verified map listing: https://www.google.com/maps?cid=17033829129608160328\n\n## Jewellery and services\n\n916 gold is BIS hallmarked with HUID before delivery. The showroom offers South Indian temple and antique jewellery, wedding and thali sets, necklaces, bangles, earrings, rings, jewellery for men and children, South Indian silver and gold coins. Services include custom CAD design, old-gold exchange and buyback based on purity, and paid polishing and repairs.\n\n## Visiting and enquiries\n\nVisit the showroom to see and try pieces. Send an enquiry or a reference photo through the website form, or WhatsApp the showroom. Staff reply during shop hours. This website is an enquiry website, not an online checkout. Live gold and silver prices are temporarily hidden; contact the showroom for current prices, weights, availability and final quotations. Jewellery artwork and historical illustrations are illustrative and do not establish that a particular design is in stock. The Golden 9 savings plan is announced for New Year 2027; its details are being finalised and it is not yet open.\n\n## Useful public sections\n\n- [Our story](https://ganeshjewellers.com/#our-story): the family business since 1953.\n- [Showroom](https://ganeshjewellers.com/#showroom): the renovated showroom on 90 Feet Road.\n- [Jewellery and services](https://ganeshjewellers.com/#offerings): collections, custom design and services.\n- [Design enquiries](https://ganeshjewellers.com/#contact): send details and an optional photo.\n- [Visit and directions](https://ganeshjewellers.com/#visit): current address, contact details, hours and Google Map.\n\nUse these published facts; do not invent prices, discounts, certifications, reviews or stock availability."
   },
   "organization": {
     "name": "Ganesh Jewellers Website",
@@ -75,7 +75,32 @@ export const seo: SeoConfig = {
     "yandex": "",
     "pinterest": ""
   },
-  "faq": [],
+  "faq": [
+    {
+      "q": "Where is Ganesh Jewellers in Dharavi?",
+      "a": "Ganesh Jewellers is at Shop No. 10 & 11, A Wing, Dhuri Tower, Muslim Nagar, Kamala Nehru Nagar, Rajiv Gandhi Nagar, Dharavi, Mumbai 400017. The showroom is opposite Kamaraj School on 90 Feet Road."
+    },
+    {
+      "q": "What are the showroom opening hours?",
+      "a": "The showroom is open Tuesday to Sunday, from 10:30 am to 9 pm Indian Standard Time. It is closed on Mondays."
+    },
+    {
+      "q": "Is your gold BIS hallmarked?",
+      "a": "Ganesh Jewellers makes 916 gold jewellery. Every gold piece is BIS hallmarked with HUID at a government-authorised centre before delivery."
+    },
+    {
+      "q": "Do you offer South Indian wedding and temple jewellery?",
+      "a": "The showroom offers wedding and thali sets, antique and temple jewellery, daily-wear gold, jewellery for men and children, South Indian silver and gold coins. Contact the showroom to confirm particular designs and availability."
+    },
+    {
+      "q": "Can you make jewellery from a reference photo?",
+      "a": "Yes. Share a design photo through the enquiry form or WhatsApp +91 84529 56123. The team can discuss custom CAD design, how the piece can be made, its expected weight and making time during shop hours."
+    },
+    {
+      "q": "Do you provide old gold exchange and jewellery repairs?",
+      "a": "Ganesh Jewellers offers old-gold exchange and buyback based on purity, as well as paid polishing and jewellery repairs. Contact the showroom for an assessment and the applicable charges."
+    }
+  ],
   "pages": [
     {
       "path": "/",
