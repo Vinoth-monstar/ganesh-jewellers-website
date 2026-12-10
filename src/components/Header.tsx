@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { Menu, X, MessageCircle, Phone, ArrowUpRight } from 'lucide-react'
 import { Brand } from './Brand'
-import { directionsUrl, shop, navLinks, whatsappUrl } from '@/content/site'
+import { shop, navLinks, whatsappUrl } from '@/content/site'
 import { track } from '@/lib/tracking'
 export function Header({ showOpening }: { showOpening: boolean }) {
   const [open, setOpen] = useState(false)
@@ -12,25 +12,18 @@ export function Header({ showOpening }: { showOpening: boolean }) {
         Skip to content
       </a>
       <div className="announcement">
-        <span className="inline-block size-1 rounded-full bg-gold" />{' '}
         {showOpening ? (
           <>
-            Our newly renovated store opens on Sunday 13 December. Come and see
-            us. ·{' '}
-            <a
-              href={directionsUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="underline underline-offset-2"
-              onClick={() => track('directions_click', 'announcement')}
-            >
-              Get directions
-            </a>
+            <span className="announcement-full">
+              Our newly renovated store opens Sunday 13 December
+            </span>
+            <span className="announcement-short">
+              New Store Opening · Sun 13 Dec
+            </span>
           </>
         ) : (
           <>Now open · Our newly renovated store on 90 Feet Road.</>
-        )}{' '}
-        <span className="inline-block size-1 rounded-full bg-gold" />
+        )}
       </div>
       <header className="site-header">
         <div className="page-width flex min-h-23 items-center justify-between gap-5">
@@ -106,7 +99,7 @@ export function Header({ showOpening }: { showOpening: boolean }) {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => track('whatsapp_click', 'bottom-bar')}
-          className="flex min-h-15 items-center justify-center gap-2 bg-maroon text-cream"
+          className="flex min-h-15 items-center justify-center gap-2 bg-cream text-deep"
         >
           <MessageCircle size={19} />
           WhatsApp
@@ -114,7 +107,7 @@ export function Header({ showOpening }: { showOpening: boolean }) {
         <a
           href={shop.tel}
           onClick={() => track('call_click', 'bottom-bar')}
-          className="flex min-h-15 items-center justify-center gap-2 bg-cream text-deep"
+          className="flex min-h-15 items-center justify-center gap-2 bg-maroon text-cream"
         >
           <Phone size={18} />
           Call

@@ -1,12 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import {
-  ArrowDown,
-  ArrowUpRight,
-  BadgeCheck,
-  MessageCircle,
-  ShieldCheck,
-  Users,
-} from 'lucide-react'
+import { BadgeCheck, MessageCircle, ShieldCheck, Users } from 'lucide-react'
 import { shop, whatsappUrl } from '@/content/site'
 import { track } from '@/lib/tracking'
 
@@ -16,32 +9,21 @@ export function Hero() {
       <section className="hero" aria-labelledby="hero-title">
         <div className="page-width hero-layout">
           <div className="hero-content">
-            <img
-              src="/brand/emblem-gold.svg"
-              alt=""
-              aria-hidden="true"
-              width={150}
-              height={90}
-              className="hero-emblem"
-            />
             <p className="hero-eyebrow">
-              Dharavi, Mumbai <span aria-hidden="true">✦</span> Since 1953
+              Dharavi, Mumbai <span aria-hidden="true">·</span> Since 1953
             </p>
-            <div className="hero-tamil-space">
-              {shop.approvedTamil && <p lang="ta">{shop.approvedTamil.name}</p>}
-            </div>
+            {shop.approvedTamil && <p lang="ta">{shop.approvedTamil.name}</p>}
             <h1 id="hero-title" className="hero-title">
-              The trusted <span className="hero-region">South Indian</span>
-              <em className="font-normal"> family jeweller.</em>
+              Your trusted South Indian<em>{'\u00a0'}family jeweller</em>
             </h1>
-            <div className="hero-tamil-space">
-              {shop.approvedTamil && (
-                <p lang="ta">{shop.approvedTamil.slogan}</p>
-              )}
-            </div>
+            {shop.approvedTamil && <p lang="ta">{shop.approvedTamil.slogan}</p>}
+            <span className="hero-rule" aria-hidden="true" />
             <p className="hero-copy">
-              Gold made in Dharavi since 1953. Every piece 916, BIS hallmarked
-              with HUID.
+              916 gold, BIS hallmarked with HUID.
+              <span className="hero-copy-desktop">
+                {' '}
+                Made for your family’s weddings.
+              </span>
             </p>
             <div className="hero-buttons">
               <a
@@ -51,33 +33,25 @@ export function Hero() {
                 className="btn btn-cream"
                 onClick={() => track('whatsapp_click', 'hero')}
               >
-                <MessageCircle size={16} />
                 WhatsApp us
-                <ArrowUpRight size={14} />
               </a>
               <Link to="/" hash="visit" className="btn btn-light-outline">
                 Visit the showroom
-                <ArrowUpRight size={15} />
               </Link>
             </div>
-            <Link to="/" hash="our-story" className="hero-story-link">
-              A story worth knowing
-              <ArrowDown size={15} />
-            </Link>
           </div>
-          <figure className="hero-image">
-            <img
-              src="/images/temple-gold-jewellery-1536.webp"
-              srcSet="/images/temple-gold-jewellery-768.webp 768w, /images/temple-gold-jewellery-1536.webp 1536w"
-              sizes="(max-width: 900px) calc(100vw - 40px), 50vw"
-              width={1536}
-              height={1024}
-              alt="Temple jewellery design inspiration: a gold Lakshmi necklace with matching jhumka earrings on maroon velvet"
-              fetchPriority="high"
-              decoding="async"
-            />
-            <figcaption>Temple jewellery inspiration</figcaption>
-          </figure>
+        </div>
+        <div className="hero-art">
+          <img
+            src="/images/temple-jewellery-hero-1600.webp"
+            srcSet="/images/temple-jewellery-hero-960.webp 960w, /images/temple-jewellery-hero-1600.webp 1600w"
+            sizes="(max-width: 900px) 180vw, 100vw"
+            width={1600}
+            height={900}
+            alt="Gold temple jewellery on maroon velvet, with a golden South Indian temple in the background"
+            fetchPriority="high"
+            decoding="async"
+          />
         </div>
       </section>
       <div className="trust-strip">

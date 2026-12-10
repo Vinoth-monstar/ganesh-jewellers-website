@@ -11,7 +11,8 @@ export default {
     _env: unknown,
     context: { waitUntil(task: Promise<unknown>): void },
   ) {
-    // UTC cron covers 10:30–21:00 IST; the shared policy excludes Mondays and closed hours.
+    // Wake-ups are cheap checks: the shared policy enforces four-hour quote age,
+    // India trading sessions/holidays, manual overrides, and the retry cooldown.
     context.waitUntil(
       getDb().then((db) =>
         refreshMarketRates(

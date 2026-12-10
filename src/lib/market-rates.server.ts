@@ -1,9 +1,9 @@
 import { marketRateCache, shopRates } from '@/db/schema'
 import type { AppDb } from './db'
-import { and, eq, lte } from 'drizzle-orm'
+import { and, eq, isNull, lte } from 'drizzle-orm'
 import {
-  isShopOpen,
-  RATE_REFRESH_MS,
+  isIndiaRateUpdateWindowOpen,
+  RATE_RETRY_MS,
   rateIsStale,
   shopDay,
   validRates,
@@ -62,7 +62,7 @@ export async function refreshMarketRates(
   key: string | undefined,
   now = Date.now(),
 ) {
-  if (!key?.trim() || !isShopOpen(now)) return false
+  if (!key?.trim() || !isIndiaRateUpdateWindowOpen(now)) return false
   // Manual shop rates win, and pausing unused feed calls preserves the provider quota.
   const manual = await db
     .select()
@@ -74,13 +74,24 @@ export async function refreshMarketRates(
     .insert(marketRateCache)
     .values({ id: 'current', fetchedAt: 0, attemptAt: 0 })
     .onConflictDoNothing()
+  const saved = await db
+    .select()
+    .from(marketRateCache)
+    .where(eq(marketRateCache.id, 'current'))
+    .get()
+  // Quote age, not last fetch time, decides whether a provider request is needed.
+  if (validRates(saved) && !rateIsStale(saved, now)) return false
   const claim = await db
     .update(marketRateCache)
     .set({ attemptAt: now })
     .where(
       and(
         eq(marketRateCache.id, 'current'),
-        lte(marketRateCache.attemptAt, now - RATE_REFRESH_MS),
+        lte(marketRateCache.attemptAt, now - RATE_RETRY_MS),
+        // Recheck the observed version atomically in case another visitor just refreshed it.
+        saved?.updatedAt == null
+          ? isNull(marketRateCache.updatedAt)
+          : eq(marketRateCache.updatedAt, saved.updatedAt),
       ),
     )
     .returning({ id: marketRateCache.id })
@@ -157,7 +168,7 @@ export async function readRates(
       updatedAt: manual.updatedAt,
       source: 'shop',
       stale: shopDay(Date.parse(manual.updatedAt)) !== shopDay(now),
-      marketOpen: isShopOpen(now),
+      updateWindowOpen: isIndiaRateUpdateWindowOpen(now),
       change22: null,
     }
   const cached = await db
@@ -173,7 +184,7 @@ export async function readRates(
     updatedAt: cached.updatedAt,
     source: 'market',
     stale: rateIsStale(cached, now),
-    marketOpen: isShopOpen(now),
+    updateWindowOpen: isIndiaRateUpdateWindowOpen(now),
     change22: cached.change22 ?? null,
   }
 }

@@ -4,8 +4,8 @@ import { formatRate, istTime } from '@/lib/inputs'
 import { track } from '@/lib/tracking'
 import { getRates } from '@/server/rates'
 import {
-  isShopOpen,
-  RATE_REFRESH_MS,
+  isIndiaRateUpdateWindowOpen,
+  RATE_CHECK_MS,
   rateIsStale,
   shopDay,
   validRates,
@@ -48,7 +48,7 @@ export function Rates({ rates }: { rates: PublicRates | null }) {
       }
     }
     updateClock()
-    const timer = window.setInterval(refresh, RATE_REFRESH_MS)
+    const timer = window.setInterval(refresh, RATE_CHECK_MS)
     const clock = window.setInterval(updateClock, 60_000)
     document.addEventListener('visibilitychange', refresh)
     window.addEventListener('focus', refresh)
@@ -82,17 +82,18 @@ export function Rates({ rates }: { rates: PublicRates | null }) {
         (current.source === 'market'
           ? rateIsStale(current, now)
           : shopDay(Date.parse(current.updatedAt)) !== shopDay(now))))
-  const live =
-    !!current &&
-    current.source === 'market' &&
-    !stale &&
-    (now === null ? current.marketOpen : isShopOpen(now))
+  const updateWindowOpen =
+    now === null
+      ? (current?.updateWindowOpen ?? false)
+      : isIndiaRateUpdateWindowOpen(now)
+  const currentQuote =
+    !!current && !stale && (current.source === 'shop' || updateWindowOpen)
   const source =
     current?.source === 'shop'
       ? stale
         ? "Ganesh Jewellers' saved shop rate"
         : "Ganesh Jewellers' rate for today"
-      : 'GoldAPI market rates'
+      : 'GoldAPI international spot prices'
   return (
     <section
       ref={section}
@@ -107,23 +108,21 @@ export function Rates({ rates }: { rates: PublicRates | null }) {
             Today's gold and silver rate <em>in Mumbai</em>
           </h2>
           <p className="body-copy mt-5">
-            {current?.source === 'market'
-              ? 'International metal values in Indian rupees per gram. Showroom prices may differ.'
-              : "The shop's day rates, in Indian rupees per gram."}
+            {current?.source === 'shop'
+              ? "The shop's day rates, in Indian rupees per gram."
+              : 'Indicative international metal values in Indian rupees per gram. Showroom prices may differ.'}
           </p>
         </div>
         <div className="rates-board">
           <div className="rates-board-top">
             <p className="rates-status">
               <span
-                className={`rates-dot ${live ? 'is-live' : ''}`}
+                className={`rates-dot ${currentQuote ? 'is-current' : ''}`}
                 aria-hidden="true"
               />
-              {live
-                ? 'Live market'
-                : current?.source === 'shop'
-                  ? 'Shop rate'
-                  : 'Last available'}{' '}
+              {current?.source === 'shop'
+                ? 'Shop rate'
+                : 'Indicative market rates'}{' '}
               · INR
             </p>
             {current && (
@@ -174,12 +173,15 @@ export function Rates({ rates }: { rates: PublicRates | null }) {
               </div>
               <p className="rates-source">
                 {source}
+                {current.source === 'market' && !updateWindowOpen
+                  ? ' · Updates paused outside India update hours.'
+                  : ''}
                 {stale ? ' · Showing the last available values.' : ''}
               </p>
             </>
           ) : (
             <div className="rates-unavailable">
-              <h3>Today's rate is updating</h3>
+              <h3>Rates are currently unavailable</h3>
               <p>Call or WhatsApp us for the latest gold and silver rates.</p>
             </div>
           )}

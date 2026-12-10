@@ -51,32 +51,38 @@ export const storyParagraphs = [
 ]
 export const milestones = [
   {
+    id: 'temple-workshop',
     marker: '1953',
     title: 'A toolbox and a temple',
     text: 'A. Balasubramanian Achary comes to Mumbai from Tamil Nadu and starts work as a karigar at a Ganesh temple in Dharavi.',
   },
   {
     marker: 'The name',
+    id: 'name',
     title: 'Ganesh Jewellers',
     text: 'The business takes its name from the temple where it began.',
   },
   {
     marker: 'Second generation',
+    id: 'father-and-son',
     title: 'Father and son',
     text: 'Senthilvel Achary joins his father at the bench at 16.',
   },
   {
     marker: 'The workshop grows',
+    id: 'growing-workshop',
     title: '15–20 karigars',
     text: 'The family workshop grows to 15–20 karigars and thousands of regular customers.',
   },
   {
     marker: 'Third generation',
+    id: 'trademark',
     title: 'The GBV trademark',
     text: 'David, Ganesh and Balasubramaniam Achary join the business. Customers come to know our work by the GBV trademark.',
   },
   {
     marker: '2026',
+    id: 'new-showroom',
     title: 'A new showroom',
     text: 'Our renovated showroom opens on 90 Feet Road.',
   },

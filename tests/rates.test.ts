@@ -5,8 +5,10 @@ import { drizzle } from 'drizzle-orm/sqlite-proxy'
 import * as schema from '../src/db/schema'
 import { eq } from 'drizzle-orm'
 import {
-  isShopOpen,
-  RATE_REFRESH_MS,
+  isIndiaRateUpdateWindowOpen,
+  hasIndiaRateCalendar,
+  RATE_MAX_AGE_MS,
+  RATE_RETRY_MS,
   rateIsStale,
 } from '../src/lib/rate-policy'
 import {
@@ -55,13 +57,56 @@ function quote(metal: 'XAU' | 'XAG', timestamp = now) {
     prev_close_price: metal === 'XAU' ? 9900 * 31.1034768 : 149 * 31.1034768,
   }
 }
-test('shop-hour refresh boundaries use IST and exclude Mondays', () => {
-  assert.equal(isShopOpen(Date.parse('2026-12-08T10:29:59+05:30')), false)
-  assert.equal(isShopOpen(Date.parse('2026-12-08T10:30:00+05:30')), true)
-  assert.equal(isShopOpen(Date.parse('2026-12-08T20:59:59+05:30')), true)
-  assert.equal(isShopOpen(Date.parse('2026-12-08T21:00:00+05:30')), false)
-  assert.equal(isShopOpen(Date.parse('2026-12-07T12:00:00+05:30')), false)
-  assert.equal(isShopOpen(Date.parse('2026-12-13T12:00:00+05:30')), true)
+async function seedCache(db: AppDb, updatedAt = now, fetchedAt = updatedAt) {
+  await db.insert(schema.marketRateCache).values({
+    id: 'current',
+    gold22: 916667,
+    gold24: 1000000,
+    silver: 15000,
+    updatedAt: new Date(updatedAt).toISOString(),
+    fetchedAt,
+    attemptAt: 0,
+  })
+}
+test('India update window uses weekdays and IST, independently of shop hours', () => {
+  const open = (time: string) => isIndiaRateUpdateWindowOpen(Date.parse(time))
+  assert.equal(open('2026-12-07T08:59:59+05:30'), false)
+  assert.equal(open('2026-12-07T09:00:00+05:30'), true) // Monday, though the shop is closed
+  assert.equal(open('2026-12-08T21:30:00+05:30'), true) // After shop closing
+  assert.equal(open('2026-12-08T23:54:59+05:30'), true)
+  assert.equal(open('2026-12-08T23:55:00+05:30'), false)
+  assert.equal(open('2026-12-12T12:00:00+05:30'), false)
+  assert.equal(open('2026-12-13T12:00:00+05:30'), false) // Sunday, though the shop is open
+})
+test('US daylight saving changes the India close automatically', () => {
+  const open = (time: string) => isIndiaRateUpdateWindowOpen(Date.parse(time))
+  assert.equal(open('2026-03-06T23:54:59+05:30'), true)
+  assert.equal(open('2026-03-09T23:29:59+05:30'), true)
+  assert.equal(open('2026-03-09T23:30:00+05:30'), false)
+  assert.equal(open('2026-10-30T23:30:00+05:30'), false)
+  assert.equal(open('2026-11-02T23:54:59+05:30'), true)
+  assert.equal(open('2026-11-02T23:55:00+05:30'), false)
+})
+test('full holidays, partial holidays and special weekend sessions override regular hours', () => {
+  const open = (time: string) => isIndiaRateUpdateWindowOpen(Date.parse(time))
+  assert.equal(open('2026-12-25T12:00:00+05:30'), false)
+  assert.equal(open('2026-12-25T19:00:00+05:30'), false)
+  assert.equal(open('2026-01-26T19:00:00+05:30'), false)
+  assert.equal(open('2026-01-01T16:59:59+05:30'), true)
+  assert.equal(open('2026-01-01T17:00:00+05:30'), false)
+  assert.equal(open('2026-01-15T16:59:59+05:30'), false)
+  assert.equal(open('2026-01-15T17:00:00+05:30'), true)
+  assert.equal(open('2026-03-03T16:59:59+05:30'), false)
+  assert.equal(open('2026-03-03T17:00:00+05:30'), true)
+  assert.equal(open('2026-11-08T14:19:59+05:30'), false)
+  assert.equal(open('2026-11-08T14:20:00+05:30'), true)
+  assert.equal(open('2026-11-08T15:30:00+05:30'), false)
+})
+test('unverified future calendar years pause automatic updates', () => {
+  assert.equal(hasIndiaRateCalendar(now), true)
+  const nextYear = Date.parse('2027-01-04T12:00:00+05:30')
+  assert.equal(hasIndiaRateCalendar(nextYear), false)
+  assert.equal(isIndiaRateUpdateWindowOpen(nextYear), false)
 })
 test('freshness uses the provider timestamp, not the time a response was fetched', () => {
   const rates = {
@@ -70,8 +115,8 @@ test('freshness uses the provider timestamp, not the time a response was fetched
     silver: 1,
     updatedAt: new Date(now).toISOString(),
   }
-  assert.equal(rateIsStale(rates, now + RATE_REFRESH_MS - 1), false)
-  assert.equal(rateIsStale(rates, now + RATE_REFRESH_MS), true)
+  assert.equal(rateIsStale(rates, now + RATE_MAX_AGE_MS - 1), false)
+  assert.equal(rateIsStale(rates, now + RATE_MAX_AGE_MS), true)
 })
 test('quote parsing rejects wrong currency, invalid values and future timestamps', () => {
   assert.throws(() =>
@@ -117,27 +162,25 @@ test('simultaneous visitors share one refresh and preserve provider timestamps',
 test('API failure or removing the key preserves the last good quote and marks it stale', async () => {
   const { db, sqlite } = database()
   const original = globalThis.fetch
-  await db
-    .insert(schema.marketRateCache)
-    .values({
-      id: 'current',
-      gold22: 916667,
-      gold24: 1000000,
-      silver: 15000,
-      updatedAt: new Date(now).toISOString(),
-      fetchedAt: now,
-      attemptAt: now,
-    })
+  await db.insert(schema.marketRateCache).values({
+    id: 'current',
+    gold22: 916667,
+    gold24: 1000000,
+    silver: 15000,
+    updatedAt: new Date(now).toISOString(),
+    fetchedAt: now,
+    attemptAt: now,
+  })
   globalThis.fetch = async () => {
     throw new Error('Provider unavailable')
   }
   try {
-    const failed = await readRates(db, 'test-key', now + RATE_REFRESH_MS)
+    const failed = await readRates(db, 'test-key', now + RATE_MAX_AGE_MS)
     assert.equal(failed?.gold22, 916667)
     assert.equal(failed?.updatedAt, new Date(now).toISOString())
     assert.equal(failed?.stale, true)
     assert.equal(
-      (await readRates(db, undefined, now + 2 * RATE_REFRESH_MS))?.gold22,
+      (await readRates(db, undefined, now + 2 * RATE_MAX_AGE_MS))?.gold22,
       916667,
     )
   } finally {
@@ -148,17 +191,17 @@ test('API failure or removing the key preserves the last good quote and marks it
 test('manual override wins, pauses provider calls, and recognises an older shop date', async () => {
   const { db, sqlite } = database()
   const original = globalThis.fetch
-  await db
-    .insert(schema.shopRates)
-    .values({
-      id: 'current',
-      gold22: 1200000,
-      gold24: 1300000,
-      silver: 17000,
-      updatedAt: new Date(now).toISOString(),
-      updatedBy: 'staff',
-    })
+  await db.insert(schema.shopRates).values({
+    id: 'current',
+    gold22: 1200000,
+    gold24: 1300000,
+    silver: 17000,
+    updatedAt: new Date(now).toISOString(),
+    updatedBy: 'staff',
+  })
+  let calls = 0
   globalThis.fetch = async () => {
+    calls++
     throw new Error('Must not call provider with manual override')
   }
   try {
@@ -171,37 +214,205 @@ test('manual override wins, pauses provider calls, and recognises an older shop 
       (await readRates(db, 'test-key', now + 24 * 3600000))?.stale,
       true,
     )
+    assert.equal(calls, 0)
   } finally {
     globalThis.fetch = original
     sqlite.close()
   }
 })
-test('older upstream quotes cannot replace a newer cached quote', async () => {
+test('older upstream quotes cannot replace a newer cached quote when a refresh is due', async () => {
   const { db, sqlite } = database()
   const original = globalThis.fetch
-  await db
-    .insert(schema.marketRateCache)
-    .values({
-      id: 'current',
-      gold22: 916667,
-      gold24: 1000000,
-      silver: 15000,
-      updatedAt: new Date(now).toISOString(),
-      fetchedAt: now,
-      attemptAt: now - RATE_REFRESH_MS,
-    })
+  await db.insert(schema.marketRateCache).values({
+    id: 'current',
+    gold22: 916667,
+    gold24: 1000000,
+    silver: 15000,
+    updatedAt: new Date(now).toISOString(),
+    fetchedAt: now,
+    attemptAt: now - RATE_MAX_AGE_MS,
+  })
   globalThis.fetch = async (url) =>
     Response.json(
       quote(String(url).includes('/XAU/') ? 'XAU' : 'XAG', now - 3600000),
     )
   try {
-    await refreshMarketRates(db, 'test-key', now)
+    await refreshMarketRates(db, 'test-key', now + RATE_MAX_AGE_MS)
     const row = await db
       .select()
       .from(schema.marketRateCache)
       .where(eq(schema.marketRateCache.id, 'current'))
       .get()
     assert.equal(row?.updatedAt, new Date(now).toISOString())
+  } finally {
+    globalThis.fetch = original
+    sqlite.close()
+  }
+})
+
+test('page loads reuse a quote until four hours old, even when the previous API check was long ago', async () => {
+  const { db, sqlite } = database()
+  const original = globalThis.fetch
+  await seedCache(db)
+  let calls = 0
+  const due = now + RATE_MAX_AGE_MS
+  globalThis.fetch = async (url) => {
+    calls++
+    return Response.json(
+      quote(String(url).includes('/XAU/') ? 'XAU' : 'XAG', due),
+    )
+  }
+  try {
+    for (const at of [now, now + 3600000, due - 1]) {
+      const rates = await readRates(db, 'test-key', at)
+      assert.equal(rates?.updatedAt, new Date(now).toISOString())
+      assert.equal(rates?.stale, false)
+    }
+    assert.equal(calls, 0)
+    const refreshed = await readRates(db, 'test-key', due)
+    assert.equal(calls, 2) // One gold + one silver request, shared by all visitors
+    assert.equal(refreshed?.updatedAt, new Date(due).toISOString())
+    assert.equal(refreshed?.stale, false)
+    await readRates(db, 'test-key', due + RATE_RETRY_MS)
+    assert.equal(calls, 2)
+  } finally {
+    globalThis.fetch = original
+    sqlite.close()
+  }
+})
+
+test('recently fetching an old provider quote does not reset its four-hour age', async () => {
+  const { db, sqlite } = database()
+  const original = globalThis.fetch
+  await seedCache(db, now - RATE_MAX_AGE_MS, now)
+  let calls = 0
+  globalThis.fetch = async (url) => {
+    calls++
+    return Response.json(quote(String(url).includes('/XAU/') ? 'XAU' : 'XAG'))
+  }
+  try {
+    const refreshed = await readRates(db, 'test-key', now)
+    assert.equal(calls, 2)
+    assert.equal(refreshed?.updatedAt, new Date(now).toISOString())
+  } finally {
+    globalThis.fetch = original
+    sqlite.close()
+  }
+})
+
+test('closed India sessions never call the provider, for stale or missing caches', async () => {
+  const original = globalThis.fetch
+  let calls = 0
+  globalThis.fetch = async () => {
+    calls++
+    assert.fail('Provider must not be called outside India update windows')
+  }
+  try {
+    for (const time of [
+      '2026-12-08T08:59:59+05:30',
+      '2026-12-08T23:55:00+05:30',
+      '2026-12-12T12:00:00+05:30',
+      '2026-12-25T19:00:00+05:30',
+      '2026-03-03T12:00:00+05:30',
+      '2027-01-04T12:00:00+05:30',
+    ]) {
+      const { db, sqlite } = database()
+      try {
+        const closed = Date.parse(time)
+        assert.equal(await readRates(db, 'test-key', closed), null)
+        await seedCache(db, closed - 2 * RATE_MAX_AGE_MS)
+        const rates = await readRates(db, 'test-key', closed)
+        assert.equal(rates?.updateWindowOpen, false)
+        assert.equal(rates?.stale, true)
+        assert.equal(
+          rates?.updatedAt,
+          new Date(closed - 2 * RATE_MAX_AGE_MS).toISOString(),
+        )
+      } finally {
+        sqlite.close()
+      }
+    }
+    assert.equal(calls, 0)
+  } finally {
+    globalThis.fetch = original
+  }
+})
+
+test('the first page load after a weekend refreshes the saved quote at Monday opening', async () => {
+  const { db, sqlite } = database()
+  const original = globalThis.fetch
+  const friday = Date.parse('2026-12-04T21:00:00+05:30')
+  const monday = Date.parse('2026-12-07T09:00:00+05:30')
+  await seedCache(db, friday)
+  let calls = 0
+  globalThis.fetch = async (url) => {
+    calls++
+    return Response.json(
+      quote(String(url).includes('/XAU/') ? 'XAU' : 'XAG', monday),
+    )
+  }
+  try {
+    const before = await readRates(db, 'test-key', monday - 1)
+    assert.equal(calls, 0)
+    assert.equal(before?.updatedAt, new Date(friday).toISOString())
+    const open = await readRates(db, 'test-key', monday)
+    assert.equal(calls, 2)
+    assert.equal(open?.updatedAt, new Date(monday).toISOString())
+    assert.equal(open?.updateWindowOpen, true)
+    assert.equal(open?.stale, false)
+  } finally {
+    globalThis.fetch = original
+    sqlite.close()
+  }
+})
+
+test('a failed refresh has a shared fifteen-minute cooldown and then retries', async () => {
+  const { db, sqlite } = database()
+  const original = globalThis.fetch
+  await seedCache(db, now - RATE_MAX_AGE_MS)
+  let calls = 0
+  globalThis.fetch = async () => {
+    calls++
+    throw new Error('Provider unavailable')
+  }
+  try {
+    for (const at of [now, now + 1, now + RATE_RETRY_MS - 1]) {
+      const rates = await readRates(db, 'test-key', at)
+      assert.equal(
+        rates?.updatedAt,
+        new Date(now - RATE_MAX_AGE_MS).toISOString(),
+      )
+    }
+    assert.equal(calls, 2)
+    await readRates(db, 'test-key', now + RATE_RETRY_MS)
+    assert.equal(calls, 4)
+  } finally {
+    globalThis.fetch = original
+    sqlite.close()
+  }
+})
+
+test('an unchanged old provider response retains its true time and cannot cause per-visitor retries', async () => {
+  const { db, sqlite } = database()
+  const original = globalThis.fetch
+  const old = now - RATE_MAX_AGE_MS
+  await seedCache(db, old)
+  let calls = 0
+  globalThis.fetch = async (url) => {
+    calls++
+    return Response.json(
+      quote(String(url).includes('/XAU/') ? 'XAU' : 'XAG', old),
+    )
+  }
+  try {
+    const rates = await readRates(db, 'test-key', now)
+    assert.equal(rates?.updatedAt, new Date(old).toISOString())
+    assert.equal(rates?.stale, true)
+    await readRates(db, 'test-key', now + RATE_RETRY_MS - 1)
+    assert.equal(calls, 2)
+    const row = await db.select().from(schema.marketRateCache).get()
+    assert.equal(row?.fetchedAt, now)
+    assert.equal(row?.attemptAt, now)
   } finally {
     globalThis.fetch = original
     sqlite.close()

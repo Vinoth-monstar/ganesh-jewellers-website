@@ -1,13 +1,13 @@
 import { useRef, useState } from 'react'
-import { X } from 'lucide-react'
+import { UsersRound, X } from 'lucide-react'
 import {
   familyMembers,
   familyMessage,
   familyPhoto,
-  milestones,
   storyParagraphs,
 } from '@/content/site'
 import { SectionLabel, JewelleryMotif } from './Brand'
+import { HeritageTimeline } from './HeritageTimeline'
 
 // Retained for use once the family supplies and enables its approved group photograph.
 function FamilyHotspots() {
@@ -106,44 +106,36 @@ export function Heritage() {
                 <p key={p}>{p}</p>
               ))}
             </div>
-            <div className="mt-7 flex items-center gap-4 border-t border-gold/30 pt-5">
-              <span className="font-serif text-4xl">1 lakh+</span>
-              <span className="text-xs leading-5">
-                customers.
-                <br />A trust passed down through generations.
-              </span>
-            </div>
+            <aside
+              className="customer-trust"
+              aria-label="Generations of customer trust"
+            >
+              <div className="customer-trust-copy">
+                <p className="customer-trust-since">
+                  <UsersRound size={16} strokeWidth={1.5} aria-hidden="true" />
+                  Since 1953
+                </p>
+                <p className="customer-trust-number">1 lakh+</p>
+                <p className="customer-trust-label">customers</p>
+              </div>
+              <div className="customer-trust-art">
+                <img
+                  src="/images/customer-generations.webp"
+                  alt="Illustration of a South Indian family across three generations"
+                  width={768}
+                  height={512}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <p className="customer-trust-caption">
+                A trust passed down through generations.
+              </p>
+            </aside>
           </div>
         </div>
       </section>
-      <section
-        className="bg-maroon py-16 text-cream"
-        aria-labelledby="timeline-title"
-      >
-        <div className="page-width">
-          <SectionLabel>Since 1953</SectionLabel>
-          <h2
-            id="timeline-title"
-            className="mt-4 font-serif text-3xl sm:text-4xl"
-          >
-            From a temple in Dharavi to 90 Feet Road
-          </h2>
-          <p className="mt-3 text-sm text-cream/75">
-            Seventy-three years, three generations, one family name.
-          </p>
-          <ol className="heritage-timeline">
-            {milestones.map((m) => (
-              <li key={m.marker}>
-                <p className="timeline-marker">{m.marker}</p>
-                <h3 className="mt-3 font-serif text-2xl font-semibold leading-tight">
-                  {m.title}
-                </h3>
-                <p className="mt-3 text-xs leading-6 text-cream/80">{m.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <HeritageTimeline />
       <section className="section-space" aria-labelledby="family-title">
         <div className="page-width">
           <div className="mx-auto max-w-2xl text-center">
