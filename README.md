@@ -72,6 +72,12 @@ The six approved heritage milestones are rendered by `HeritageTimeline.tsx` as a
 
 The journey progressively adds scroll reveals, a gold progress line, gentle illustration movement and small glints. Visitors can pause the decorative animation. Continuous motion pauses when the section leaves the viewport or the tab is hidden; reduced-motion preferences disable enhancement and all content remains visible. Content is also visible without JavaScript or IntersectionObserver support. No animation library is required.
 
+### Images after a MonstarX GitHub sync
+
+[MonstarX skips binary files during GitHub sync](https://docs.monstarx.com/integrations/github/), so a local `/images/*.webp` reference can work on localhost but point at a missing file in the managed preview. The hero (both responsive sizes), customer illustration and four history scenes use public HTTPS image URLs defined in `src/content/images.ts`. These URLs serve the original WebP files from this public GitHub repository, pinned to the commit containing the approved artwork. SVG logos remain local text assets and sync normally.
+
+Keep this repository public while it hosts the artwork. To replace an image, commit and push the binary files first, then update `imageRevision` in `src/content/images.ts` to that commit and sync the code. Verify the image URLs return actual image data and load in the browser; an HTTP 200 containing an HTML fallback is not sufficient. The files in `public/images/` remain the source copies for exports and other hosts. The managed preview updates after Sync now; updating the published site also requires publishing again.
+
 ### Rate refresh and deployment
 
 Apply all migrations, including `0003_market_rate_change.sql`, before starting or deploying the new code. The Worker entry `src/worker.ts` serves the app and handles Cloudflare scheduled events. Every page load checks the shared database cache on the server. A missing or invalid quote, or one at least four hours old by its actual provider timestamp, is eligible for refresh only during the India update window. Quotes under four hours old never trigger GoldAPI requests. `fetchedAt` records accepted fetch time and `attemptAt` records the last refresh attempt; neither changes the displayed quote timestamp.

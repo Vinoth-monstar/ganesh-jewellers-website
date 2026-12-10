@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { BadgeCheck, MessageCircle, ShieldCheck, Users } from 'lucide-react'
 import { shop, whatsappUrl } from '@/content/site'
+import { siteImages } from '@/content/images'
 import { track } from '@/lib/tracking'
 
 export function Hero() {
@@ -43,8 +44,8 @@ export function Hero() {
         </div>
         <div className="hero-art">
           <img
-            src="/images/temple-jewellery-hero-1600.webp"
-            srcSet="/images/temple-jewellery-hero-960.webp 960w, /images/temple-jewellery-hero-1600.webp 1600w"
+            src={siteImages.hero1600}
+            srcSet={`${siteImages.hero960} 960w, ${siteImages.hero1600} 1600w`}
             sizes="(max-width: 900px) 180vw, 100vw"
             width={1600}
             height={900}

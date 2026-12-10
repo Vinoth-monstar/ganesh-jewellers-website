@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Pause, Play } from 'lucide-react'
 import { milestones } from '@/content/site'
+import { heritageImageUrl } from '@/content/images'
 import { SectionLabel } from './Brand'
 
 export function HeritageTimeline() {
@@ -122,7 +123,7 @@ export function HeritageTimeline() {
                   ? '/brand/header-ganesh-jewellers-gold.svg'
                   : milestone.id === 'trademark'
                     ? '/brand/gbv-icon-gold.svg'
-                    : `/images/heritage/${milestone.id}.webp`
+                    : heritageImageUrl(milestone.id)
               return (
                 <li
                   key={milestone.id}

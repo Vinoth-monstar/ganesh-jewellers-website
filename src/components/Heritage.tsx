@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { UsersRound, X } from 'lucide-react'
+import { siteImages } from '@/content/images'
 import {
   familyMembers,
   familyMessage,
@@ -120,7 +121,7 @@ export function Heritage() {
               </div>
               <div className="customer-trust-art">
                 <img
-                  src="/images/customer-generations.webp"
+                  src={siteImages.customerGenerations}
                   alt="Illustration of a South Indian family across three generations"
                   width={768}
                   height={512}
