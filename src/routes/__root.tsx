@@ -5,9 +5,9 @@ import {
   Scripts,
   createRootRoute,
 } from '@tanstack/react-router'
-import { seoConfig, seoHead } from '@/lib/monstarx/seo'
+import { absoluteUrl, seoConfig, seoHead } from '@/lib/monstarx/seo'
 import { getPublicEnv } from '@/lib/config'
-import { shop } from '@/content/site'
+import { businessSchema } from '@/lib/business-schema'
 import { Analytics } from '@/components/Analytics'
 
 import appCss from '../styles.css?url'
@@ -23,36 +23,13 @@ export const Route = createRootRoute({
     const seo = seoHead(ctx)
     const scripts = seo.scripts.map((script) => {
       const entity = JSON.parse(script.children) as Record<string, unknown>
-      if (entity['@type'] !== 'JewelryStore') return script
       return {
         ...script,
-        children: JSON.stringify({
-          ...entity,
-          telephone: [shop.phone, shop.secondaryPhone],
-          email: shop.email,
-          openingHours: 'Tu-Su 10:30-21:00',
-          openingHoursSpecification: [
-            {
-              '@type': 'OpeningHoursSpecification',
-              dayOfWeek: [
-                'Tuesday',
-                'Wednesday',
-                'Thursday',
-                'Friday',
-                'Saturday',
-                'Sunday',
-              ],
-              opens: '10:30',
-              closes: '21:00',
-            },
-          ],
-          contactPoint: [shop.phone, shop.secondaryPhone].map((telephone) => ({
-            '@type': 'ContactPoint',
-            telephone,
-            email: shop.email,
-            contactType: 'customer service',
-          })),
-        }),
+        children: JSON.stringify(businessSchema(
+          entity,
+          seoConfig.siteUrl,
+          seoConfig.image ? absoluteUrl(seoConfig.image) : null,
+        )),
       }
     })
     return {
@@ -72,7 +49,7 @@ export const Route = createRootRoute({
           href: 'https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,600&family=Mukta:wght@400;600&family=Mukta+Malar:wght@400;600&family=Noto+Serif+Tamil:wght@600&display=swap',
         },
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
-        { rel: 'apple-touch-icon', sizes: '512x512', href: '/favicon-512.png' },
+        { rel: 'apple-touch-icon', sizes: '512x512', href: seoConfig.organization.logo || '/favicon-512.png' },
       ],
     }
   },

@@ -11,6 +11,7 @@ import { Rates } from '@/components/Rates'
 import { Contact } from '@/components/Contact'
 import { Visit } from '@/components/Visit'
 import { Reviews } from '@/components/Reviews'
+import { Faq } from '@/components/Faq'
 import { Footer } from '@/components/Footer'
 import { getRates } from '@/server/rates'
 
@@ -45,6 +46,7 @@ function Home() {
         <Contact />
         <Visit />
         <Reviews />
+        <Faq />
       </main>
       <Footer />
     </>
