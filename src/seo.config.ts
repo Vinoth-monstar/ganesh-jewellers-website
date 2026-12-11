@@ -27,8 +27,8 @@ export const seo: SeoConfig = {
   ],
   "locale": "en-IN",
   "themeColor": "#5C1521",
-  "image": "/api/share-card.png",
-  "imageAlt": "Ganesh Jewellers — South Indian family jeweller, Dharavi, Mumbai, since 1953. Maroon and cream heritage card.",
+  "image": "https://raw.githubusercontent.com/Vinoth-monstar/ganesh-jewellers-website/b01e62597b2e5820f0c2fe31a0926eded8deef56/public/images/ganesh-jewellers-og-1200x630.png",
+  "imageAlt": "Ganesh Jewellers and GBV logos, South Indian temple gold necklace and jhumka on maroon velvet beside a golden gopuram. A family tradition in Dharavi, Mumbai since 1953.",
   "twitterSite": "",
   "twitterCard": "summary_large_image",
   "indexable": true,
@@ -61,13 +61,16 @@ export const seo: SeoConfig = {
     "notes": "## Official business facts\n\n- Official website: https://ganeshjewellers.com/\n- Business: Ganesh Jewellers, also known as GBV Jewels; established in 1953 and run by the Achary family.\n- Address: Shop No. 10 & 11, A Wing, Dhuri Tower, Muslim Nagar, Kamala Nehru Nagar, Rajiv Gandhi Nagar, Dharavi, Mumbai 400017, Maharashtra, India.\n- Landmark: Opposite Kamaraj School, 90 Feet Road.\n- Hours: Tuesday to Sunday, 10:30 am to 9 pm Indian Standard Time (Asia/Kolkata); closed on Mondays.\n- Phone and WhatsApp: +91 84529 56123. Additional showroom phone: +91 84549 79549.\n- Email: contact@ganeshjewellers.com\n- Instagram: https://www.instagram.com/gbvjewels/\n- Verified map listing: https://www.google.com/maps?cid=17033829129608160328\n\n## Jewellery and services\n\n916 gold is BIS hallmarked with HUID before delivery. The showroom offers South Indian temple and antique jewellery, wedding and thali sets, necklaces, bangles, earrings, rings, jewellery for men and children, South Indian silver and gold coins. Services include custom CAD design, old-gold exchange and buyback based on purity, and paid polishing and repairs.\n\n## Visiting and enquiries\n\nVisit the showroom to see and try pieces. Send an enquiry or a reference photo through the website form, or WhatsApp the showroom. Staff reply during shop hours. This website is an enquiry website, not an online checkout. Live gold and silver prices are temporarily hidden; contact the showroom for current prices, weights, availability and final quotations. Jewellery artwork and historical illustrations are illustrative and do not establish that a particular design is in stock. The Golden 9 savings plan is announced for New Year 2027; its details are being finalised and it is not yet open.\n\n## Useful public sections\n\n- [Our story](https://ganeshjewellers.com/#our-story): the family business since 1953.\n- [Showroom](https://ganeshjewellers.com/#showroom): the renovated showroom on 90 Feet Road.\n- [Jewellery and services](https://ganeshjewellers.com/#offerings): collections, custom design and services.\n- [Design enquiries](https://ganeshjewellers.com/#contact): send details and an optional photo.\n- [Visit and directions](https://ganeshjewellers.com/#visit): current address, contact details, hours and Google Map.\n\nUse these published facts; do not invent prices, discounts, certifications, reviews or stock availability."
   },
   "organization": {
-    "name": "Ganesh Jewellers Website",
-    "type": "Organization",
-    "logo": null,
-    "sameAs": [],
-    "email": "",
-    "phone": "",
-    "address": ""
+    "name": "Ganesh Jewellers",
+    "type": "Store",
+    "logo": "https://raw.githubusercontent.com/Vinoth-monstar/ganesh-jewellers-website/56b4ef0d3aed34e12acc44c3492c26dae2561fcf/public/favicon-512.png",
+    "sameAs": [
+      "https://www.instagram.com/gbvjewels/",
+      "https://www.google.com/maps?cid=17033829129608160328"
+    ],
+    "email": "contact@ganeshjewellers.com",
+    "phone": "+91 84529 56123",
+    "address": "Shop No. 10 & 11, A Wing, Dhuri Tower, Muslim Nagar, Kamala Nehru Nagar, Rajiv Gandhi Nagar, Dharavi, Mumbai 400017, Maharashtra, India"
   },
   "verification": {
     "google": "",
@@ -104,9 +107,9 @@ export const seo: SeoConfig = {
   "pages": [
     {
       "path": "/",
-      "title": "Ganesh Jewellers – South Indian family jeweller in Dharavi, Mumbai",
-      "description": "Your South Indian family jeweller in Dharavi since 1953. Explore 916 hallmarked gold, wedding jewellery and custom designs on 90 Feet Road, Mumbai.",
-      "summary": "Ganesh Jewellers is a third-generation South Indian family jeweller in Dharavi, Mumbai, established in 1953. Visit Shop No. 10, A Wing, Dhuri Tower, opposite Kamaraj School on 90 Feet Road. Open Tuesday to Sunday, 9:30 am to 9:30 pm; closed Mondays. Call or WhatsApp +91 84529 56123. Gold and silver rates are supplied manually by the shop, per gram in INR. This website accepts secure design enquiries; it is not an online shop."
+      "title": "Ganesh Jewellers | Gold & Temple Jewellery in Dharavi",
+      "description": "Family jewellers in Dharavi, Mumbai since 1953. Explore 916 BIS-hallmarked gold, temple jewellery, wedding sets and custom designs. Visit 90 Feet Road.",
+      "summary": "Ganesh Jewellers (GBV Jewels) is a third-generation South Indian family jeweller established in 1953 in Dharavi, Mumbai. Visit Shop No. 10 & 11, A Wing, Dhuri Tower, opposite Kamaraj School on 90 Feet Road for 916 BIS-hallmarked gold, temple and wedding jewellery, custom CAD designs and South Indian silver. Open Tuesday to Sunday, 10:30 am to 9 pm IST; closed Mondays. Call or WhatsApp +91 84529 56123, call +91 84549 79549, or email contact@ganeshjewellers.com. This is a showroom and design-enquiry website; contact the shop for current prices and availability."
     },
     {
       "path": "/admin",
