@@ -107,9 +107,9 @@ export const seo: SeoConfig = {
   "pages": [
     {
       "path": "/",
-      "title": "Ganesh Jewellers – South Indian family jeweller in Dharavi, Mumbai",
-      "description": "Your South Indian family jeweller in Dharavi since 1953. Explore 916 hallmarked gold, wedding jewellery and custom designs on 90 Feet Road, Mumbai.",
-      "summary": "Ganesh Jewellers is a third-generation South Indian family jeweller in Dharavi, Mumbai, established in 1953. Visit Shop No. 10, A Wing, Dhuri Tower, opposite Kamaraj School on 90 Feet Road. Open Tuesday to Sunday, 9:30 am to 9:30 pm; closed Mondays. Call or WhatsApp +91 84529 56123. Gold and silver rates are supplied manually by the shop, per gram in INR. This website accepts secure design enquiries; it is not an online shop."
+      "title": "Ganesh Jewellers | Gold & Temple Jewellery in Dharavi",
+      "description": "Family jewellers in Dharavi, Mumbai since 1953. Explore 916 BIS-hallmarked gold, temple jewellery, wedding sets and custom designs. Visit 90 Feet Road.",
+      "summary": "Ganesh Jewellers (GBV Jewels) is a third-generation South Indian family jeweller established in 1953 in Dharavi, Mumbai. Visit Shop No. 10 & 11, A Wing, Dhuri Tower, opposite Kamaraj School on 90 Feet Road for 916 BIS-hallmarked gold, temple and wedding jewellery, custom CAD designs and South Indian silver. Open Tuesday to Sunday, 10:30 am to 9 pm IST; closed Mondays. Call or WhatsApp +91 84529 56123, call +91 84549 79549, or email contact@ganeshjewellers.com. This is a showroom and design-enquiry website; contact the shop for current prices and availability."
     },
     {
       "path": "/admin",
