@@ -82,11 +82,11 @@ export function Heritage() {
                 aria-hidden="true"
               />
               <p className="eyebrow mt-10 justify-center">Founder</p>
-              <h3 className="mt-4 font-serif text-[32px] leading-tight">
+              <p className="founder-name mt-4 font-serif text-[32px] leading-tight">
                 A. Balasubramanian
                 <br />
                 Achary
-              </h3>
+              </p>
               <p className="mt-5 text-sm text-cream/80">Dharavi, 1953</p>
             </div>
             <div className="absolute -bottom-5 -right-3 border border-gold/50 bg-cream p-5 text-center sm:-right-6">

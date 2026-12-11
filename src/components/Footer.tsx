@@ -67,7 +67,7 @@ export function Footer() {
               <a
                 href={whatsappUrl()}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-cream"
                 onClick={() => track('whatsapp_click', 'footer')}
               >
@@ -98,7 +98,7 @@ export function Footer() {
             <a
               href={shop.instagram}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="mt-7 inline-flex items-center gap-2 text-sm text-cream"
             >
               Instagram @gbvjewels
@@ -108,7 +108,7 @@ export function Footer() {
               <a
                 href={shop.facebook}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="mt-3 block text-sm text-cream"
               >
                 Facebook ↗
@@ -118,7 +118,7 @@ export function Footer() {
               <a
                 href={shop.businessProfile}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="mt-3 block text-sm text-cream"
               >
                 Google Business Profile ↗

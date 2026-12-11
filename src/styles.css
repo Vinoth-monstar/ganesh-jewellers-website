@@ -1173,7 +1173,7 @@ footer h2 {
 .showroom-tile .text-xs {
   line-height: 1.5;
 }
-.founder-card h3 {
+.founder-card .founder-name {
   font-size: 24px;
 }
 .brand-map {
@@ -1777,7 +1777,7 @@ footer h2 {
   #timeline-title {
     font-size: 30px;
   }
-  .founder-card h3 {
+  .founder-card .founder-name {
     font-size: 20px;
   }
 }

@@ -342,7 +342,7 @@ export function Contact() {
               <a
                 href={whatsappUrl(afterFormMessage)}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="btn btn-maroon mt-7"
                 onClick={() => track('whatsapp_click', 'enquiry-success')}
               >
